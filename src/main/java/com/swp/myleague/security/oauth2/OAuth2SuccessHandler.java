@@ -47,6 +47,6 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         response.addHeader(HttpHeaders.SET_COOKIE, jwtCookie.toString());
 
         // Redirect về frontend
-        response.sendRedirect("");
+        response.sendRedirect("http://localhost:8080");
     }
 }

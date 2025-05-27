@@ -1,5 +1,6 @@
 package com.swp.myleague.model.entities;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.UuidGenerator;
@@ -9,6 +10,8 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -38,6 +41,7 @@ public class User {
     private String phonenumber;
     private String fullname;
     private String ava;
+    private String imgPath;
 
     @Enumerated(EnumType.STRING)
     private Role role;

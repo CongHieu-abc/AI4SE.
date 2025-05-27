@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Đăng ký</title></head>
+<body>
+    <h2>Đăng ký tài khoản</h2>
+    <form th:action="@{/auth/signup}" method="post">
+        <input name="username" placeholder="Username" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Password" required />
+        <select name="role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+            <option value="club_manager">Club Manager</option>
+            <option value="referee">Referee</option>
+        </select>
+        <button type="submit">Đăng ký</button>
+    </form>
+    <p th:text="${message}"></p>
+    <p th:text="${error}" style="color:red;"></p>
+</body>
+</html>

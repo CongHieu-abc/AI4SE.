@@ -15,12 +15,15 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import com.swp.myleague.security.jwt.AuthEntryPointJwt;
 import com.swp.myleague.security.jwt.AuthTokenFilter;
+import com.swp.myleague.security.oauth2.CustomOAuth2UserService;
 import com.swp.myleague.security.oauth2.OAuth2SuccessHandler;
 import com.swp.myleague.security.service.UserDetailsServiceImpl;
 
 @Configuration
 @EnableMethodSecurity
 public class WebSecurityConfig {
+
+  private final CustomOAuth2UserService customOAuth2UserService;
 
   private final PasswordEncoder passwordEncoder;
   @Autowired
@@ -32,8 +35,9 @@ public class WebSecurityConfig {
   @Autowired
   private OAuth2SuccessHandler oAuth2LoginSuccessHandler;
 
-  WebSecurityConfig(PasswordEncoder passwordEncoder) {
+  WebSecurityConfig(PasswordEncoder passwordEncoder, CustomOAuth2UserService customOAuth2UserService) {
     this.passwordEncoder = passwordEncoder;
+    this.customOAuth2UserService = customOAuth2UserService;
   }
 
   @Bean
@@ -61,9 +65,12 @@ public class WebSecurityConfig {
     http.csrf(csrf -> csrf.disable())
         .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(auth -> auth.requestMatchers("/auth/**", "/login/**").permitAll()
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/ ", "/auth/**", "/login/**", "/oauth2/**", "/css/**", "/images/**", "/component/**").permitAll()
             .anyRequest().authenticated())
         .oauth2Login(oauth2 -> oauth2
+            .userInfoEndpoint(userInfo -> userInfo
+                .userService(customOAuth2UserService))
             .successHandler(oAuth2LoginSuccessHandler));
 
     http.authenticationProvider(authenticationProvider(passwordEncoder));
