@@ -55,6 +55,7 @@ public class AuthController {
     @PostMapping("/login")
     public String loginUser(@RequestParam String username,
             @RequestParam String password,
+            HttpServletResponse response,
             Model model) {
         try {
             Authentication authentication = authenticationManager.authenticate(
@@ -69,8 +70,10 @@ public class AuthController {
             model.addAttribute("message", "✅ Đăng nhập thành công");
             model.addAttribute("username", userDetails.getUsername());
 
+            response.addHeader("Set-Cookie", jwtCookie.toString());
             return "redirect:/home"; // hoặc return trang chính sau khi đăng nhập
         } catch (Exception e) {
+            System.out.println(e);
             model.addAttribute("error", "❌ Sai tài khoản hoặc mật khẩu");
             return "LoginPage";
         }
@@ -85,7 +88,6 @@ public class AuthController {
     public String registerUser(@RequestParam String username,
             @RequestParam String email,
             @RequestParam String password,
-            @RequestParam String role,
             Model model) {
         if (userRepository.existsByUsername(username)) {
             model.addAttribute("error", "❌ Username đã được sử dụng");
@@ -100,7 +102,7 @@ public class AuthController {
         SignupRequest signup = new SignupRequest();
         signup.setEmail(email);
         signup.setPassword(password);
-        signup.setRole(role);
+        signup.setRole("USER");
         signup.setUsername(username);
         String token = jwtUtils.generateVerificationToken(signup);
         String verifyUrl = "http://localhost:8080/auth/verify?token=" + token;
@@ -141,10 +143,13 @@ public class AuthController {
 
     @GetMapping("/logout")
     public String logout(HttpServletResponse response, Model model) {
-        ResponseCookie cookie = jwtUtils.getCleanJwtCookie();
-        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-
-        model.addAttribute("message", "✅ Đã đăng xuất");
+        ResponseCookie deleteCookie = ResponseCookie.from("myleague", "")
+                .path("/")
+                .maxAge(0)
+                .httpOnly(true)
+                .build();
+        response.addHeader("Set-Cookie", deleteCookie.toString());
+        SecurityContextHolder.clearContext();
         return "redirect:/auth/login";
     }
 
@@ -296,7 +301,7 @@ public class AuthController {
         String token = jwtUtils.generateResetPasswordToken(user);
         String resetUrl = "http://localhost:8080/auth/reset-password-form?token=" + token;
 
-        emailService.sendMail("admin@myleague.com", email, "RESET PASSWORD", resetUrl);
+        emailService.sendMail("chumlu2102@gmail.com", email, "RESET PASSWORD", resetUrl);
 
         model.addAttribute("message", "✅ Vui lòng kiểm tra email để đặt lại mật khẩu");
         return "forgot-password-form";
@@ -334,7 +339,7 @@ public class AuthController {
         userRepository.save(user);
 
         model.addAttribute("message", "✅ Mật khẩu đã được đặt lại thành công. Bạn có thể đăng nhập.");
-        return "login"; // Chuyển hướng đến trang đăng nhập
+        return "redirect:/auth/login"; // Chuyển hướng đến trang đăng nhập
     }
 
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
+// import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,16 +19,16 @@ import com.swp.myleague.model.repo.UserRepo;
 @Service
 public class UserService {
 
-    private static final String LOCATION_DIRECTORY = "Storage-Files";
+    private static final String LOCATION_DIRECTORY = "src/main/resources/static/images/Storage-Files";
 
     @Autowired
     UserRepo userRepo;
 
-    private PasswordEncoder encoder;
+    // private PasswordEncoder encoder;
 
-    public UserService(PasswordEncoder encoder) {
-        this.encoder = encoder;
-    }
+    // public UserService(PasswordEncoder encoder) {
+    //     this.encoder = encoder;
+    // }
 
     public List<User> getUser() {
         return userRepo.findAll();
@@ -53,11 +53,15 @@ public class UserService {
 
             Files.copy(file.getInputStream(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             User user = getUserById(userId);
-            user.setImgPath(newFile.toPath().toString());
+            user.setImgPath("/images/Storage-Files/" + file.getOriginalFilename());
             save(user);
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public User findByUsername(String username) {
+        return userRepo.findByUsername(username).orElseThrow();
     }
 
 }

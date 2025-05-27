@@ -26,13 +26,13 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtils {
   private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
 
-  @Value("${myleauge.app.jwtSecret}")
+  @Value("${myleague.app.jwtSecret}")
   private String jwtSecret;
 
-  @Value("${myleauge.app.jwtExpirationMs}")
+  @Value("${myleague.app.jwtExpirationMs}")
   private int jwtExpirationMs;
 
-  @Value("${myleauge.app.jwtCookieName}")
+  @Value("${myleague.app.jwtCookieName}")
   private String jwtCookie;
 
   public String getJwtFromCookies(HttpServletRequest request) {
@@ -46,13 +46,13 @@ public class JwtUtils {
 
   public ResponseCookie generateJwtCookie(UserDetailsImpl userPrincipal) {
     String jwt = generateTokenFromUsername(userPrincipal.getUsername());
-    ResponseCookie cookie = ResponseCookie.from(jwtCookie, jwt).path("/api").maxAge(24 * 60 * 60).httpOnly(true)
+    ResponseCookie cookie = ResponseCookie.from(jwtCookie, jwt).path("/").maxAge(jwtExpirationMs).httpOnly(true)
         .build();
     return cookie;
   }
 
   public ResponseCookie getCleanJwtCookie() {
-    ResponseCookie cookie = ResponseCookie.from(jwtCookie, null).path("/api").build();
+    ResponseCookie cookie = ResponseCookie.from(jwtCookie, null).path("/").build();
     return cookie;
   }
 
@@ -126,7 +126,7 @@ public class JwtUtils {
         .setSubject(user.getUserId().toString()) // UUID dưới dạng string
         .setIssuedAt(new Date())
         .setExpiration(new Date(System.currentTimeMillis() + 10 * 60 * 1000)) // 10 phút
-        .signWith(key(), SignatureAlgorithm.HS512)
+        .signWith(key(), SignatureAlgorithm.HS256)
         .compact();
   }
 
@@ -141,6 +141,15 @@ public class JwtUtils {
     } catch (Exception e) {
       return null;
     }
+  }
+
+  public String getUsernameFromToken(String token) {
+    return Jwts.parserBuilder()
+        .setSigningKey(key()) // ✅ Dùng đúng key như mọi chỗ khác
+        .build()
+        .parseClaimsJws(token)
+        .getBody()
+        .getSubject();
   }
 
 }
