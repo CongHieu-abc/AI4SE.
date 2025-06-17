@@ -7,10 +7,13 @@ import java.util.UUID;
 import org.hibernate.annotations.UuidGenerator;
 
 import com.swp.myleague.model.entities.Comment;
+import com.swp.myleague.model.entities.information.Club;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -35,5 +38,9 @@ public class Blog {
 
     @OneToMany(mappedBy = "blog")
     private List<Comment> comments;
+
+    @ManyToOne
+    @JoinColumn(name = "club_id")
+    private Club club;
 
 }
