@@ -150,7 +150,7 @@ public class AdminController {
                 status;
 
         emailService.sendMail("chumlu2102@gmail.com", emailClub, "[RESULT OF REQUEST ]" + request.getRequestTitle(),
-                text);
+                text, null);
         switch (status.toLowerCase()) {
             case "confirm":
                 request.setRequestStatus(RequestStatus.CONFIRM);
