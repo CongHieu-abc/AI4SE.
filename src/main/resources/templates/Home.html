@@ -173,39 +173,55 @@
                 </div>
 
                 <div class="main-content">
-                    <h4 class="section-title">Latest Videos</h4>
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="video-thumbnail">
-                                <img src="/images/hq720.jpg" alt="Video">
+                    <h4 class="section-title">Latest Highlights</h4>
+                    <div class="highlight-scroll d-flex flex-row gap-3 overflow-auto py-2">
+                        <div class="card shadow-sm" style="min-width: 300px;" th:each="h : ${hightlights}">
+                            <a th:href="${h.vidUrl}" target="_blank" class="position-relative">
+                                <img th:if="${h.matchEventThumnails != null and !h.matchEventThumnails.isEmpty()}" th:src="${h.matchEventThumnails}"
+                                    class="card-img-top" alt="Thumbnail" style="height: 180px; object-fit: cover;">
+
+                                <img th:unless="${h.matchEventThumnails != null and !h.matchEventThumnails.isEmpty()}"
+                                    src="/images/logos/myleague.png" class="card-img-top" alt="Default Thumbnail"
+                                    style="height: 180px; object-fit: cover;">
+
+                                <span class="position-absolute top-0 end-0 badge bg-dark bg-opacity-75 m-2"
+                                    th:text="'Min ' + ${h.matchEventMinute}">Min</span>
+                            </a>
+                            <div class="card-body">
+                                <h6 class="card-title text-primary" th:text="${h.matchEventTitle}">Highlight title</h6>
+                                default-thumbnail<p class="text-muted small mb-1" th:text="'Type: ' + ${h.matchEventType}">Highlight</p>
+                                <p class="text-muted small"
+                                    th:text="'Date: ' + ${#temporals.format(h.dateCreated, 'dd MMM yyyy HH:mm')}">Date
+                                </p>
                             </div>
-                            <p class="mt-2 fw-medium">Highlights: Bình Định 3-2 CAHN</p>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="video-thumbnail">
-                                <img src="/images/5.jpg" alt="Video">
-                            </div>
-                            <p class="mt-2 fw-medium">Highlights: TXND vs SLNA</p>
                         </div>
                     </div>
                 </div>
 
+
                 <div class="main-content news-section">
                     <h4 class="section-title">Latest News</h4>
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <img src="/images/7.jpg" alt="News">
-                            <h6 class="mt-3 fw-bold">VLeague confirms winter break</h6>
-                            <p class="small">A short pause in January gives teams rest between a packed festive schedule
-                                and intense run-in.</p>
-                        </div>
-                        <div class="col-md-6">
-                            <img src="/images/6.jpg" alt="News">
-                            <h6 class="mt-3 fw-bold">Top signings to watch in 2025/26</h6>
-                            <p class="small">We profile 10 new players expected to make a huge impact this season.</p>
+                    <div class="blog-scroll d-flex flex-row gap-3 overflow-auto py-2">
+                        <div class="card shadow-sm" style="min-width: 280px;" th:each="b : ${blogs}">
+                            <img th:src="${b.blogThumnailPath}" class="card-img-top" alt="Blog image"
+                                style="height: 180px; object-fit: cover;">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary" th:text="${b.blogTitle}">Blog title</h6>
+                                <p class="text-muted small mb-1" th:text="'Category: ' + ${b.blogCategory.name()}">
+                                    Category</p>
+                                <p class="text-muted small"
+                                    th:text="'Posted on: ' + ${#temporals.format(b.blogDateCreated, 'dd MMM yyyy')}">
+                                    Date</p>
+                                <p class="card-text small" th:text="${#strings.abbreviate(b.blogContent, 120)}">Blog
+                                    summary...</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+
+
+
             </main>
 
             <aside class="col-lg-3">
