@@ -162,7 +162,7 @@ public class MatchController {
 
                 String playerId = row.getCell(0).getStringCellValue();
                 boolean isStarter = false;
-                if (row.getCell(5).getStringCellValue().equals("Starter")) {
+                if (row.getCell(6).getStringCellValue().equals("Starter")) {
                     isStarter = true;
                 }
 
