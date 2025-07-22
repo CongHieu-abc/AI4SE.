@@ -93,7 +93,7 @@ public class MatchController {
         model.addAttribute("startingLineupHome", matchService.getStartingLineup(matchId, match.getMatchClubStats().get(0).getClub().getClubId().toString()));
         model.addAttribute("startingLineupAway", matchService.getStartingLineup(matchId, match.getMatchClubStats().get(1).getClub().getClubId().toString()));
         model.addAttribute("substitueLineupHome", matchService.getSubstitueLineup(matchId, match.getMatchClubStats().get(0).getClub().getClubId().toString()));
-        model.addAttribute("substitueLineupAway", matchService.getStartingLineup(matchId, match.getMatchClubStats().get(1).getClub().getClubId().toString()));
+        model.addAttribute("substitueLineupAway", matchService.getSubstitueLineup(matchId, match.getMatchClubStats().get(1).getClub().getClubId().toString()));
 
         if (match != null && match.getMatchMOM() != null) {
             MatchPlayerStat motm = matchPlayerStatService.getById(match.getMatchMOM().toString());
@@ -162,7 +162,7 @@ public class MatchController {
 
                 String playerId = row.getCell(0).getStringCellValue();
                 boolean isStarter = false;
-                if (row.getCell(6).getStringCellValue().equals("Starter")) {
+                if (row.getCell(5).getStringCellValue().equals("Starter")) {
                     isStarter = true;
                 }
 
