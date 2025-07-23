@@ -254,9 +254,7 @@
             <button class="btn btn-secondary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#addHighlightModal">
                 <i class="bi bi-plus-circle"></i> Add Highlight
             </button>
-            <button class="btn btn-secondary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#addMOTMModal">
-                <i class="bi bi-plus-circle"></i> Add Man of the match
-            </button>
+            
         </div>
 
         <div class="d-flex justify-content-end mb-3"
@@ -796,33 +794,7 @@
         </div>
     </div>
 
-    <!-- Add Man of the Match Modal -->
-    <div class="modal fade" id="addMOTMModal" tabindex="-1" aria-labelledby="addMOTMModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form th:action="@{/match/add-motm}" method="post">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="addMOTMModalLabel">Add Man of the Match</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <input type="hidden" name="matchId" th:value="${match.matchId}" />
-                        <div class="mb-3">
-                            <label for="motmSelect" class="form-label">Select Player</label>
-                            <select class="form-select" name="manOfTheMatch" id="motmSelect" required>
-                                <option th:each="stat : ${matchPlayerStats}" th:value="${stat.matchPlayerStatId}"
-                                    th:text="${stat.player.playerFullName}">Player Name</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Add</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

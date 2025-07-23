@@ -8,6 +8,7 @@ import java.nio.file.StandardCopyOption;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -117,12 +118,12 @@ public class MatchController {
         model.addAttribute("substitueLineupAway", matchService.getSubstitueLineup(matchId,
                 match.getMatchClubStats().get(1).getClub().getClubId().toString()));
 
-        if (match != null && match.getMatchMOM() != null) {
-            MatchPlayerStat motm = matchPlayerStatService.getById(match.getMatchMOM().toString());
-            model.addAttribute("motm", motm);
-        } else {
-            model.addAttribute("motm", null);
-        }
+        MatchPlayerStat mpsMOM = matchPlayerStatService
+                .getAllByMatchId(match.getMatchId().toString())
+                .stream()
+                .max(Comparator.comparing(MatchPlayerStat::getRating))
+                .orElse(null);
+        model.addAttribute("motm", mpsMOM);
         return "DetailMatch";
     }
 
