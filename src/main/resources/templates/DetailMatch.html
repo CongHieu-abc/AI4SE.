@@ -83,7 +83,8 @@
         /* Style cho box highlight Man of the Match */
         .highlight-box {
             background-color: #fffbea;
-            border: 2px solid #ffc107; /* vàng chuyên nghiệp */
+            border: 2px solid #ffc107;
+            /* vàng chuyên nghiệp */
         }
 
         /* Nút button nhỏ với hiệu ứng hover */
@@ -240,7 +241,8 @@
 
         .formation-row {
             display: flex;
-            justify-content: center;  /* Luôn căn giữa các cầu thủ */
+            justify-content: center;
+            /* Luôn căn giữa các cầu thủ */
             gap: 10px;
             width: 100%;
             margin: 30px 0;
@@ -259,7 +261,8 @@
             font-size: 14px;
             flex: 1 1 0;
             min-width: 0;
-            max-width: 220px; /* Giới hạn tối đa cho box */
+            max-width: 220px;
+            /* Giới hạn tối đa cho box */
             box-sizing: border-box;
             transition: all 0.3s ease;
         }
@@ -272,8 +275,10 @@
 
         /* Nếu chỉ có 1 cầu thủ, không cần flex:1 để không giãn đầy ra */
         .formation-row:has(.player:only-child) .player {
-            flex: 0 1 220px;   /* Hoặc dùng width: 220px; */
-            margin: 0 auto;    /* Cân giữa tuyệt đối */
+            flex: 0 1 220px;
+            /* Hoặc dùng width: 220px; */
+            margin: 0 auto;
+            /* Cân giữa tuyệt đối */
         }
 
         .player img {
@@ -326,19 +331,25 @@
         }
 
         .substitutes {
-            display: flex;           /* Bật flex để flex-wrap và justify-content hoạt động */
-            flex-wrap: wrap;         /* Cho phép cầu thủ dự bị xuống dòng khi cần */
-            justify-content: center; /* Căn giữa các ô cầu thủ */
-            gap: 15px;               /* Tăng khoảng cách ngang và dọc giữa các cầu thủ */
+            display: flex;
+            /* Bật flex để flex-wrap và justify-content hoạt động */
+            flex-wrap: wrap;
+            /* Cho phép cầu thủ dự bị xuống dòng khi cần */
+            justify-content: center;
+            /* Căn giữa các ô cầu thủ */
+            gap: 15px;
+            /* Tăng khoảng cách ngang và dọc giữa các cầu thủ */
             margin-top: 20px;
             border-top: 2px dashed #ccc;
             padding-top: 20px;
         }
 
         .substitutes .player {
-            background-color: #fff9e6;      /* Vàng nhạt */
+            background-color: #fff9e6;
+            /* Vàng nhạt */
             border: 1px solid #ffd966;
-            flex: 0 1 140px;                /* Giới hạn tối đa và cho phép co dãn ngang */
+            flex: 0 1 140px;
+            /* Giới hạn tối đa và cho phép co dãn ngang */
             padding: 6px 12px;
             border-radius: 20px;
             font-weight: bold;
@@ -406,11 +417,13 @@
         }
 
         .nav-tabs #home-tab::before {
-            content: "\f4a4"; /* house-fill */
+            content: "\f4a4";
+            /* house-fill */
         }
 
         .nav-tabs #away-tab::before {
-            content: "\f53f"; /* airplane */
+            content: "\f53f";
+            /* airplane */
         }
 
         /* Badge cho số áo */
@@ -435,7 +448,8 @@
 
     <div class="container">
         <!-- Nút hành động cập nhật trận đấu -->
-        <div class="d-flex justify-content-end mb-3" th:if="${isAdmin and match.matchStartTime.isBefore(T(java.time.LocalDateTime).now())}">
+        <div class="d-flex justify-content-end mb-3"
+            th:if="${isAdmin and match.matchStartTime.isBefore(T(java.time.LocalDateTime).now())}">
             <button class="btn btn-primary btn-sm me-2">
                 <i class="bi bi-pencil-square me-1"></i>
                 Cập nhật trận đấu
@@ -473,10 +487,13 @@
             <h4><i class="bi bi-info-circle me-2"></i>Thông tin trận đấu</h4>
             <ul class="list-unstyled mb-0 fs-6">
                 <li><strong>Tiêu đề:</strong> <span th:text="${match.matchTitle}">Thunder FC vs Storm United</span></li>
-                <li><strong>Thời gian:</strong> <span th:text="${match.matchStartTime != null ? match.matchStartTime.format(T(java.time.format.DateTimeFormatter).ofPattern('dd MMM yyyy HH:mm')) : 'Unknown'}">17 Jul 2025 18:00</span></li>
+                <li><strong>Thời gian:</strong> <span
+                        th:text="${match.matchStartTime != null ? match.matchStartTime.format(T(java.time.format.DateTimeFormatter).ofPattern('dd MMM yyyy HH:mm')) : 'Unknown'}">17
+                        Jul 2025 18:00</span></li>
                 <li th:if="${match.matchLinkLivestream != null}">
                     <strong>Livestream:</strong>
-                    <a th:href="${match.matchLinkLivestream}" target="_blank" class="link-primary text-decoration-underline">
+                    <a th:href="${match.matchLinkLivestream}" target="_blank"
+                        class="link-primary text-decoration-underline">
                         <i class="bi bi-play-circle me-1"></i>Xem trực tiếp
                     </a>
                 </li>
@@ -548,8 +565,7 @@
         <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white" th:if="${match.matchEvents != null}">
             <h4><i class="bi bi-chat-dots me-2"></i>Diễn biến chính trận đấu</h4>
             <div th:each="event : ${match.matchEvents}" class="d-flex align-items-start mb-3">
-                <img class="me-3"
-                    th:src="@{'/images/logos/' + ${event.matchEventType.name().toLowerCase()} + '.png'}"
+                <img class="me-3" th:src="@{'/images/logos/' + ${event.matchEventType.name().toLowerCase()} + '.png'}"
                     alt="Icon sự kiện" style="width:32px; height:32px;" />
                 <div>
                     <strong class="d-block mb-1"
@@ -625,7 +641,7 @@
                 <i class="bi bi-people-fill me-2"></i>
                 Đội hình và thống kê trận đấu
             </h4>
-            
+
             <ul class="nav nav-tabs mb-4" id="teamTabs" role="tablist">
                 <li class="nav-item">
                     <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#homeTeam"
@@ -1008,14 +1024,15 @@
                                 </label>
                                 <input type="text" class="form-control" id="highlightVideo" name="vidUrl"
                                     placeholder="e.g. dQw4w9WgXcQ" required />
-                                <div class="form-text">Chỉ cần nhập ID của video YouTube (phần sau dấu v= trong URL)</div>
+                                <div class="form-text">Chỉ cần nhập ID của video YouTube (phần sau dấu v= trong URL)
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label for="hightlightThumnail" class="form-label">
                                     <i class="bi bi-image me-1"></i>Hình thu nhỏ
                                 </label>
-                                <input class="form-control" type="file" id="hightlightThumnail" name="hightlightThumnail"
-                                    accept="image/*">
+                                <input class="form-control" type="file" id="hightlightThumnail"
+                                    name="hightlightThumnail" accept="image/*">
                                 <div class="form-text">Tùy chọn: Upload hình thu nhỏ cho highlight</div>
                             </div>
                         </div>
@@ -1031,10 +1048,48 @@
                 </div>
             </div>
         </div>
+
+        <!-- Bình luận bài viết -->
+        <div class="section slide-up p-4 mb-5 shadow-sm rounded border bg-white container" th:if="${isFixture}">
+            <h4><i class="bi bi-chat-left-dots me-2"></i>Bình luận trận đấu</h4>
+
+            <!-- Nếu người dùng đã đăng nhập thì cho phép bình luận -->
+            <div sec:authorize="!isAnonymous()">
+                <!-- Form Gửi bình luận -->
+                <form th:action="@{'/match/comment/' + ${match.matchId}}" method="post" class="mb-4">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="commentContent" rows="3" placeholder="Nhập bình luận..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send me-1"></i> Gửi bình luận
+                    </button>
+                </form>
+            </div>
+
+            <!-- Nếu chưa đăng nhập thì hiện thông báo -->
+            <div sec:authorize="isAnonymous()" class="alert alert-warning">
+                Vui lòng <a th:href="@{/auth/login}">đăng nhập</a> để bình luận.
+            </div>
+
+            <!-- Hiển thị danh sách bình luận -->
+            <div th:if="${#lists.isEmpty(comments)}" class="text-muted fst-italic">Chưa có bình luận nào.</div>
+
+            <div class="list-group" th:if="${not #lists.isEmpty(comments)}">
+                <div th:each="c : ${comments}" class="list-group-item list-group-item-light mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong th:text="${c.user.username}">Username</strong>
+                        <small class="text-muted"
+                            th:text="${#temporals.format(c.commentDateCreated, 'dd/MM/yyyy HH:mm')}">Thời gian</small>
+                    </div>
+                    <p class="mb-0 mt-2" th:text="${c.commentContent}">Nội dung bình luận...</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
         // Thêm hiệu ứng cho các element khi scroll
         const observerOptions = {
@@ -1042,7 +1097,7 @@
             rootMargin: '0px 0px -50px 0px'
         };
 
-        const observer = new IntersectionObserver(function(entries, observer) {
+        const observer = new IntersectionObserver(function (entries, observer) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.animationDelay = Math.random() * 0.3 + 's';
@@ -1059,12 +1114,12 @@
 
         // Hiệu ứng hover cho player cards
         document.querySelectorAll('.player').forEach(player => {
-            player.addEventListener('mouseenter', function() {
+            player.addEventListener('mouseenter', function () {
                 this.style.transform = 'translateY(-3px) scale(1.02)';
                 this.style.transition = 'all 0.3s ease';
             });
-            
-            player.addEventListener('mouseleave', function() {
+
+            player.addEventListener('mouseleave', function () {
                 this.style.transform = 'translateY(0) scale(1)';
             });
         });
@@ -1076,7 +1131,7 @@
                 if (targetPane) {
                     targetPane.style.opacity = '0';
                     targetPane.style.transform = 'translateY(10px)';
-                    
+
                     setTimeout(() => {
                         targetPane.style.transition = 'all 0.3s ease';
                         targetPane.style.opacity = '1';

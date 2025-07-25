@@ -6,6 +6,8 @@ import java.util.UUID;
 
 import org.hibernate.annotations.UuidGenerator;
 
+import com.swp.myleague.model.entities.Comment;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -44,6 +46,9 @@ public class Match {
 
     @OneToMany(mappedBy = "match", fetch = FetchType.EAGER)
     private List<MatchClubStat> matchClubStats;
+
+    @OneToMany(mappedBy = "match", fetch = FetchType.LAZY)
+    private List<Comment> comments;
 
     @Override
     public String toString() {
