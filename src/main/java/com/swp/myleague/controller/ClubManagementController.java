@@ -38,6 +38,7 @@ import com.swp.myleague.model.service.UserService;
 import com.swp.myleague.model.service.blogservice.BlogService;
 import com.swp.myleague.model.service.informationservice.ClubService;
 import com.swp.myleague.model.service.informationservice.PlayerService;
+import com.swp.myleague.model.service.matchservice.MatchEventService;
 
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -65,6 +66,9 @@ public class ClubManagementController {
 
     @Autowired
     BlogRepo blogRepo;
+
+    @Autowired
+    MatchEventService matchEventService;
 
     @Autowired
     private ObjectMapper objectMapper;

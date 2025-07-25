@@ -143,21 +143,17 @@
         <div class="mb-4">
           <h5>Videos</h5>
           <div class="row row-cols-1 row-cols-md-2 g-4">
-            <div class="col">
+            <div class="col" th:each="highlight : ${highlights}">
               <div class="card-video">
-                <iframe class="w-100" height="200" src="https://www.youtube.com/embed/abcd1234" frameborder="0"
-                  allowfullscreen></iframe>
-                <div class="p-2">Every FREE-KICK of the season</div>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-video">
-                <iframe class="w-100" height="200" src="https://www.youtube.com/embed/efgh5678" frameborder="0"
-                  allowfullscreen></iframe>
-                <div class="p-2">Beckham’s best Premier League goals</div>
+                <iframe class="w-100" height="200"
+                  th:src="'https://www.youtube.com/embed/' + ${highlight.vidUrl}"
+                  frameborder="0" allowfullscreen>
+                </iframe>
+                <div class="p-2" th:text="${highlight.matchEventTitle}">Video title</div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
 
