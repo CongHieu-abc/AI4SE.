@@ -6,15 +6,18 @@ import java.util.UUID;
 
 import org.hibernate.annotations.UuidGenerator;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.swp.myleague.model.entities.Comment;
 import com.swp.myleague.model.entities.information.Club;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
@@ -28,14 +31,18 @@ import lombok.ToString;
 @ToString
 @Entity
 public class Blog {
-    
+
     @Id
     @GeneratedValue
     @UuidGenerator
     private UUID blogId;
 
     private String blogTitle;
+
+    @Lob
+    @Column(columnDefinition = "MEDIUMTEXT")
     private String blogContent;
+
     private LocalDateTime blogDateCreated;
     private String blogThumnailPath;
 
@@ -47,6 +54,7 @@ public class Blog {
 
     @ManyToOne
     @JoinColumn(name = "club_id")
+    @JsonIgnore
     private Club club;
 
 }

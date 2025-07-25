@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.security.Principal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
@@ -25,6 +26,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.swp.myleague.common.CommonFunc;
 import com.swp.myleague.model.entities.User;
 import com.swp.myleague.model.entities.admin_request.Request;
@@ -89,6 +93,9 @@ public class AdminController {
     @Autowired
     OrderService orderService;
 
+    @Autowired
+    ObjectMapper objectMapper;
+
     @GetMapping("")
     public String getAdminDashboard(Model model, HttpSession session,
             @RequestParam(name = "error", required = false) String error,
@@ -96,6 +103,8 @@ public class AdminController {
         model.addAttribute("users", userService.getUser());
         model.addAttribute("products", productService.getAll());
         model.addAttribute("matches", matchService.getAll());
+        model.addAttribute("matchFixture", matchService.getAll().stream()
+                .filter(m -> m.getMatchStartTime().compareTo(LocalDateTime.now()) > 0).toList());
 
         model.addAttribute("tickets", ticketService.getAll());
 
@@ -128,8 +137,8 @@ public class AdminController {
                     Player player = CommonFunc.parse(req.getRequestInfor(), Player.class);
                     clubName = player.getClub().getClubName();
                 } else if ("BLOG".equals(type)) {
-                    Blog blog = CommonFunc.parse(req.getRequestInfor(), Blog.class);
-                    clubName = blog.getClub().getClubName();
+                    Blog blog = objectMapper.readValue(req.getRequestInfor(), Blog.class);
+                    clubName = parts[3];
                 }
 
             } catch (Exception e) {
@@ -249,7 +258,8 @@ public class AdminController {
 
     @PostMapping("/requests")
     public String updateRequest(@RequestParam(name = "requestId") String requestId,
-            @RequestParam(name = "status") String status) {
+            @RequestParam(name = "status") String status,
+            @RequestParam(name = "requestTitle", required = false) String requestTitle) {
         Request request = requestService.getById(requestId);
         String emailClub = "";
         if (status.equals("CONFIRM")) {
@@ -260,10 +270,25 @@ public class AdminController {
                     emailClub = userService.getUserById(player.getClub().getUserId().toString()).getEmail();
                     break;
                 case "BLOG":
-                    Blog blog = CommonFunc.parse(request.getRequestInfor(), Blog.class);
-                    blog = blogService.save(blog);
-                    blog.setBlogCategory(BlogCategory.Hotnews);
-                    emailClub = userService.getUserById(blog.getClub().getUserId().toString()).getEmail();
+                    Blog blog;
+                    try {
+
+                        blog = objectMapper.readValue(request.getRequestInfor(), Blog.class);
+                        blog.setBlogDateCreated(LocalDateTime.now());
+                        blog.setClub(clubService.getAll().stream()
+                                .filter(c -> c.getClubName().equals(requestTitle.split("_")[3])).toList().get(0));
+                        blog = blogService.save(blog);
+                        blog.setBlogCategory(BlogCategory.Hotnews);
+                        emailClub = userService.getUserById(clubService.getAll().stream()
+                                .filter(c -> c.getClubName().equals(requestTitle.split("_")[3])).toList().get(0)
+                                .getUserId().toString())
+                                .getEmail();
+                    } catch (JsonMappingException e) {
+                        e.printStackTrace();
+                    } catch (JsonProcessingException e) {
+                        e.printStackTrace();
+                    }
+
                     break;
                 default:
                     break;
@@ -428,6 +453,5 @@ public class AdminController {
         userService.save(user);
         return "redirect:/admin";
     }
-    
 
 }

@@ -308,7 +308,7 @@
                         </li>
                     </ul>
 
-                    <!-- Tabs Content -->
+                    <!--request Tabs Content -->
                     <div th:each="club, iterStat : ${allClubs}"
                         th:class="'tab-pane fade' + (${iterStat.index == 0} ? ' show active' : '')"
                         th:id="'tab-pane-' + ${club.clubName.hashCode()}" role="tabpanel"
@@ -360,7 +360,7 @@
                                                             class="badge rounded-pill bg-secondary"></span>
                                                     </td>
                                                     <td th:if="${request.requestStatus.name() == 'PENDING'}">
-                                                        <form th:action="@{/admin/requests}" method="post"
+                                                        <form th:action="@{/admin/requests(requestTitle=${request.requestTitle})}" method="post"
                                                             class="d-flex gap-2">
                                                             <input type="hidden" name="requestId"
                                                                 th:value="${request.requestId}" />
@@ -460,7 +460,7 @@
                                 <div class="modal-body">
                                     <label class="form-label">Match</label>
                                     <select id="matchId" class="form-select mb-3" required>
-                                        <option th:each="match : ${matches}" th:value="${match.matchId}"
+                                        <option th:each="match : ${matchFixture}" th:value="${match.matchId}"
                                             th:text="${match.matchTitle}">
                                             Match
                                         </option>
@@ -885,19 +885,25 @@
                         </div>
                     </div>
                 `;
-                } else if (raw.includes("Blog(")) {
-                    const blog = parseBlog(raw);
-                    cell.innerHTML = `
-                    <div class="card shadow-sm border-0 p-2">
-                        <div class="d-flex">
-                            <img src="${blog.thumbnail}" alt="Thumbnail" class="me-3 rounded" width="80" height="80" style="object-fit: cover;">
-                            <div>
-                                <h6 class="mb-1">${blog.title}</h6>
-                                <p class="mb-0 small text-muted">${truncate(blog.content, 100)}</p>
+                } else if (raw.includes("{")) {
+                    try {
+                        const data = JSON.parse(raw);
+                        if (data.blogTitle && data.blogContent) {
+                            cell.innerHTML = `
+                            <div class="card shadow-sm border-0 p-2">
+                                <div class="d-flex">
+                                    <img src="${data.blogThumnailPath}" alt="Thumbnail" class="me-3 rounded" width="80" height="80" style="object-fit: cover;">
+                                    <div>
+                                        <h6 class="mb-1">${data.blogTitle}</h6>
+                                        <p class="mb-0 small text-muted">${truncate(data.blogContent, 100)}</p>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                `;
+                        `;
+                        }
+                    } catch (e) {
+                        console.warn("Invalid JSON format", e);
+                    }
                 }
             });
 
