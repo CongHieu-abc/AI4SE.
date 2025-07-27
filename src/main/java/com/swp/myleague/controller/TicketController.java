@@ -1,8 +1,9 @@
 package com.swp.myleague.controller;
 
 import java.security.Principal;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +22,10 @@ import com.swp.myleague.model.service.matchservice.MatchService;
 import com.swp.myleague.model.service.ticketservice.TicketService;
 
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -58,18 +63,30 @@ public class TicketController {
     public String getTicketByMatchId(@PathVariable(name = "matchId") String matchId, Model model)
             throws JsonProcessingException {
         model.addAttribute("match", matchService.getById(matchId));
+        List<Ticket> tickets = ticketService.getByMatchId(matchId);
 
         ObjectMapper mapper = new ObjectMapper();
         String ticketsJson = mapper.writeValueAsString(ticketService.getByMatchId(matchId));
 
         model.addAttribute("ticketsJson", ticketsJson);
 
-        Map<String, Long> areaTotals = ticketService.getByMatchId(matchId).stream()
-                .collect(Collectors.groupingBy(
-                        ticket -> ticket.getTicketArea().toString(),
-                        Collectors.summingLong(ticket -> ticket.getTicketAmount())));
+        Map<String, SeatStats> areaDetails = new HashMap<>();
+        for (Ticket ticket : tickets) {
+            String area = ticket.getTicketArea().toString();
+            String type = ticket.getTicketType().toString();
+            long amount = ticket.getTicketAmount();
 
-        model.addAttribute("areaTotals", areaTotals);
+            areaDetails.putIfAbsent(area, new SeatStats());
+
+            SeatStats stats = areaDetails.get(area);
+            if ("VIP".equalsIgnoreCase(type)) {
+                stats.setVip(stats.getVip() + amount);
+            } else {
+                stats.setStandard(stats.getStandard() + amount);
+            }
+        }
+
+        model.addAttribute("areaDetails", areaDetails);
 
         return "Ticket";
     }
@@ -86,4 +103,13 @@ public class TicketController {
                 + user.getEmail();
     }
 
+}
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+class SeatStats {
+    private long vip;
+    private long standard;
 }

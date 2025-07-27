@@ -291,6 +291,90 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
+        .legend-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+        }
+
+        .area-info {
+            flex: 1;
+            margin-left: 8px;
+        }
+
+        .area-name {
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .ticket-details {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .vip-count,
+        .std-count {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 8px;
+            min-width: 60px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .vip-count {
+            background: rgba(255, 215, 0, 0.8);
+            color: #8b4513;
+        }
+
+        .std-count {
+            background: rgba(255, 255, 255, 0.3);
+            color: inherit;
+        }
+
+        /* Color coding for ticket availability */
+        .vip-count.high-stock,
+        .std-count.high-stock {
+            background: rgba(34, 197, 94, 0.8);
+            color: white;
+        }
+
+        .vip-count.medium-stock,
+        .std-count.medium-stock {
+            background: rgba(251, 191, 36, 0.8);
+            color: white;
+        }
+
+        .vip-count.low-stock,
+        .std-count.low-stock {
+            background: rgba(239, 68, 68, 0.8);
+            color: white;
+            animation: pulse-warning 2s infinite;
+        }
+
+        .vip-count.no-stock,
+        .std-count.no-stock {
+            background: rgba(107, 114, 128, 0.8);
+            color: white;
+            opacity: 0.6;
+        }
+
+        @keyframes pulse-warning {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
         /* Stadium-like colors */
         .area-A {
             background: linear-gradient(135deg, #8b5a3c, #a0522d);
@@ -519,33 +603,69 @@
                 <h5><i class="fas fa-list me-2"></i>Khu vực ghế ngồi</h5>
                 <div class="legend-item area-A">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu A</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['A']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu A</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-A" th:text="'VIP: ' + ${areaDetails['A'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-A"
+                                th:text="'Standard: ' + ${areaDetails['A'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="legend-item area-B">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu B</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['B']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu B</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-B" th:text="'VIP: ' + ${areaDetails['B'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-B"
+                                th:text="'Standard: ' + ${areaDetails['B'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="legend-item area-C">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu C</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['C']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu C</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-C" th:text="'VIP: ' + ${areaDetails['C'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-C"
+                                th:text="'Standard: ' + ${areaDetails['C'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="legend-item area-D">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu D</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['D']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu D</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-D" th:text="'VIP: ' + ${areaDetails['D'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-D"
+                                th:text="'Standard: ' + ${areaDetails['D'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="legend-item area-E">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu E</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['E']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu E</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-E" th:text="'VIP: ' + ${areaDetails['E'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-E"
+                                th:text="'Standard: ' + ${areaDetails['E'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="legend-item area-F">
                     <i class="fas fa-chair me-2"></i>
-                    <span>Khu F</span>
-                    <span class="ms-auto badge bg-light text-dark" th:text="${areaTotals['F']} + ' ghế'">50 ghế</span>
+                    <div class="area-info">
+                        <span class="area-name">Khu F</span>
+                        <div class="ticket-details">
+                            <span class="vip-count" id="vip-F" th:text="'VIP: ' + ${areaDetails['F'].vip}">VIP: 0</span>
+                            <span class="std-count" id="std-F"
+                                th:text="'Standard: ' + ${areaDetails['F'].standard}">Standard: 0</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
