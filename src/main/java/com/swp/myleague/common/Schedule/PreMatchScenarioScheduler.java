@@ -262,7 +262,6 @@ public class PreMatchScenarioScheduler {
                    - `Shoot` (dứt điểm)
                    - `YellowCard` (thẻ vàng)
                    - `RedCard` (thẻ đỏ)
-                   - `Highlight` (diễn biến đáng chú ý)
 
                    ⚠️ Bạn không cần ghi loại này vào dòng, chỉ cần giúp mô tả chi tiết rõ để hệ thống có thể hiểu được thuộc loại nào.
 

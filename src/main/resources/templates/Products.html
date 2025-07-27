@@ -274,22 +274,34 @@
             transition: transform 0.4s ease;
             overflow-y: auto;
         }
-        .cart-overlay .btn-primary {
-    width: 200px !important; /* Set the button width to 200px */
-    padding: 10px 20px; /* Adjust the padding */
-    border-radius: 20px; /* Round the corners */
-    font-weight: 500; /* Font weight */
-    background-color: #b19cd9 !important; /* Light purple background */
-    color: white; /* White text */
-    text-align: center; /* Center the text */
-    border: none; /* Remove the border */
-    display: block; /* Make the button a block-level element */
-    margin: 0 auto; /* Center the button horizontally */
-}
 
-.cart-overlay .btn-primary:hover {
-    background-color: #9e7ac9 !important; /* Slightly darker shade for hover effect */
-}
+        .cart-overlay .btn-primary {
+            width: 200px !important;
+            /* Set the button width to 200px */
+            padding: 10px 20px;
+            /* Adjust the padding */
+            border-radius: 20px;
+            /* Round the corners */
+            font-weight: 500;
+            /* Font weight */
+            background-color: #b19cd9 !important;
+            /* Light purple background */
+            color: white;
+            /* White text */
+            text-align: center;
+            /* Center the text */
+            border: none;
+            /* Remove the border */
+            display: block;
+            /* Make the button a block-level element */
+            margin: 0 auto;
+            /* Center the button horizontally */
+        }
+
+        .cart-overlay .btn-primary:hover {
+            background-color: #9e7ac9 !important;
+            /* Slightly darker shade for hover effect */
+        }
 
 
         .cart-toggle-btn {
@@ -357,6 +369,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -372,24 +385,24 @@
             .hero-banner h1 {
                 font-size: 2.5rem;
             }
-            
+
             .cart-overlay {
                 width: 100%;
             }
-            
+
             .category-nav {
                 padding: 15px 0;
             }
-            
+
             .section-title {
                 margin: 30px 0 20px;
                 padding: 15px 20px;
             }
-            
+
             .product-card {
                 padding: 20px;
             }
-            
+
             .apparel-card img {
                 height: 250px;
             }
@@ -427,19 +440,19 @@
             background: #5a1a5a;
             transform: scale(1.1);
         }
+
         .btn-primary {
-    width: 200px;
-    padding: 8px 20px;
-    border-radius: 20px;
-    font-weight: 500;
-    background-color: #6d1e7f;
-    border: none;
-}
+            width: 200px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            background-color: #6d1e7f;
+            border: none;
+        }
 
-.btn-primary:hover {
-    background-color: #500061;
-}
-
+        .btn-primary:hover {
+            background-color: #500061;
+        }
     </style>
 </head>
 
@@ -458,13 +471,13 @@
                 <h5 class="mb-0 fw-bold">Giỏ Hàng Của Bạn</h5>
                 <button class="btn-close" th:onclick="closeCart()"></button>
             </div>
-            
+
             <div th:if="${#lists.isEmpty(cartProducts)}" class="text-center py-5">
                 <div class="mb-3" style="font-size: 3rem;">🛒</div>
                 <p class="text-muted">Giỏ hàng của bạn đang trống</p>
                 <button class="btn btn-outline-primary" th:onclick="closeCart()">Tiếp Tục Mua Sắm</button>
             </div>
-            
+
             <div th:if="${!#lists.isEmpty(cartProducts)}">
                 <div class="mb-3 border-bottom pb-3" th:each="item : ${cartProducts}">
                     <div class="d-flex align-items-center gap-3">
@@ -473,7 +486,8 @@
                         <div class="flex-grow-1">
                             <h6 th:text="${item.value.product.productName}" class="mb-1">Product Name</h6>
                             <p class="text-muted mb-2"
-                                th:text="(${item.value.product.productPrice} * ${item.value.productAmount}) + 'đ'">0.00đ</p>
+                                th:text="(${item.value.product.productPrice} * ${item.value.productAmount}) + 'đ'">0.00đ
+                            </p>
                             <div class="quantity-control">
                                 <a th:href="@{'/product/dp'(productId=${item.key}, showCart='true')}">-</a>
                                 <span th:text="${item.value.productAmount}" class="fw-bold">1</span>
@@ -486,21 +500,21 @@
                     <a class="btn btn-primary btn-lg" th:href="@{/payment/checkout}">Thanh Toán</a>
                 </div>
             </div>
-            
+
             <hr class="my-4" />
-            
+
             <h6 class="fw-bold mb-3">Danh Mục Phổ Biến</h6>
             <div class="d-flex flex-wrap gap-2 mb-4">
                 <button class="btn btn-outline-secondary btn-sm">Bóng Đá</button>
                 <button class="btn btn-outline-secondary btn-sm">Áo V-League</button>
                 <button class="btn btn-outline-secondary btn-sm">Phụ Kiện</button>
             </div>
-            
+
             <h6 class="fw-bold mb-3">Sản Phẩm Nổi Bật</h6>
             <div class="d-flex overflow-auto gap-3" th:if="${popularProducts}">
                 <div style="min-width: 120px;" th:each="p : ${popularProducts}">
-                    <img th:src="@{${p.productImgPath}}" class="img-fluid rounded mb-2" 
-                         style="height: 100px; object-fit: cover;" />
+                    <img th:src="@{${p.productImgPath}}" class="img-fluid rounded mb-2"
+                        style="height: 100px; object-fit: cover;" />
                     <small th:text="${p.productName}">Product Name</small>
                 </div>
             </div>
@@ -519,13 +533,13 @@
     <div class="category-nav">
         <div class="main-container">
             <div class="text-center">
-                <button class="category-btn">Tất Cả Sản Phẩm</button>
-                <button class="category-btn">Bóng Đá</button>
-                <button class="category-btn">Áo Thun</button>
-                <button class="category-btn">Hoodie & Áo</button>
-                <button class="category-btn">Quần & Shorts</button>
-                <button class="category-btn">Phụ Kiện</button>
-                <button class="category-btn">Câu Lạc Bộ</button>
+                <button class="category-btn" data-filter="ALL">Tất Cả Sản Phẩm</button>
+                <button class="category-btn" data-filter="BONGDA">Bóng Đá</button>
+                <button class="category-btn" data-filter="AO">Áo Thun</button>
+                <button class="category-btn" data-filter="AO">Hoodie & Áo</button>
+                <button class="category-btn" data-filter="QUAN">Quần & Shorts</button>
+                <button class="category-btn" data-filter="PHUKIEN">Phụ Kiện</button>
+                <button class="category-btn" data-filter="CLB">Câu Lạc Bộ</button>
             </div>
         </div>
     </div>
@@ -536,7 +550,8 @@
             <h3>Sản Phẩm Mới Nhất</h3>
         </div>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-            <div class="col fade-in" th:each="p : ${products}" style="animation-delay: 0.1s;">
+            <div class="col fade-in" th:each="p : ${products}" style="animation-delay: 0.1s;"
+                th:attr="data-category=${p.categoryProduct}">
                 <div class="product-card h-100">
                     <a th:href="@{'/product/' + ${p.productId}}" class="text-decoration-none text-dark d-block">
                         <img th:src="@{${p.productImgPath}}" alt="Product Image" class="img-fluid product-img" />
@@ -645,7 +660,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script th:inline="javascript">
         const currentURL = encodeURIComponent(window.location.href);
-        
+
         function addToCart(productId) {
             fetch(`/cart?productId=${productId}&productAmount=1&url=${currentURL}&size=${null}`, {
                 method: 'POST'
@@ -655,13 +670,13 @@
                 const originalText = btn.innerHTML;
                 btn.innerHTML = '✓ Đã Thêm';
                 btn.style.background = '#28a745';
-                
+
                 setTimeout(() => {
                     btn.innerHTML = originalText;
                     btn.style.background = '';
                     window.location.reload();
                 }, 1500);
-                
+
             }).catch(err => {
                 console.error('Error:', err);
                 alert('Không thể thêm vào giỏ hàng');
@@ -710,6 +725,32 @@
                 observer.observe(card);
             });
         });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const productCards = document.querySelectorAll('.col.fade-in');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selectedCategory = button.getAttribute('data-filter');
+
+                    productCards.forEach(card => {
+                        const productCategory = card.getAttribute('data-category');
+
+                        if (selectedCategory === 'ALL' || productCategory === selectedCategory) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Optional: Scroll to product section
+                    document.querySelector('.section-title h3')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+
+
     </script>
 </body>
 

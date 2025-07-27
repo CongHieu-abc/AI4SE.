@@ -506,13 +506,7 @@
         <!-- Trọng tài trận đấu -->
         <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white">
             <h4><i class="bi bi-person-badge me-2"></i>Trọng tài trận đấu</h4>
-            <ul class="list-unstyled mb-0 fs-6">
-                <li><i class="bi bi-star-fill me-2 text-warning"></i>Trọng tài chính: Michael Oliver (Anh)</li>
-                <li><i class="bi bi-flag me-2 text-info"></i>Trợ lý trọng tài 1: Stuart Burt</li>
-                <li><i class="bi bi-flag me-2 text-info"></i>Trợ lý trọng tài 2: Simon Bennett</li>
-                <li><i class="bi bi-person me-2 text-secondary"></i>Trọng tài thứ 4: John Brooks</li>
-                <li><i class="bi bi-camera-video me-2 text-success"></i>VAR: Paul Tierney</li>
-            </ul>
+            <p th:utext="${#strings.replace(match.matchReferenceInformation, '\n', '<br/>')}" class="fs-6 mb-0"></p>
         </div>
 
         <!-- Cầu thủ xuất sắc nhất trận -->

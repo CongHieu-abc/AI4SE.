@@ -42,6 +42,7 @@ import com.swp.myleague.model.entities.saleproduct.Orders;
 import com.swp.myleague.model.entities.saleproduct.Product;
 import com.swp.myleague.model.entities.saleproduct.ProductSize;
 import com.swp.myleague.model.entities.ticket.Ticket;
+import com.swp.myleague.model.repo.ClubSubscriberRepo;
 import com.swp.myleague.model.service.EmailService;
 import com.swp.myleague.model.service.RequestService;
 import com.swp.myleague.model.service.UserService;
@@ -56,6 +57,7 @@ import com.swp.myleague.model.service.ticketservice.TicketService;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -96,13 +98,16 @@ public class AdminController {
     @Autowired
     ObjectMapper objectMapper;
 
+    @Autowired
+    ClubSubscriberRepo clubSubscriberRepo;
+
     @GetMapping("")
     public String getAdminDashboard(Model model, HttpSession session,
             @RequestParam(name = "error", required = false) String error,
             @RequestParam(name = "success", required = false) String success) {
         model.addAttribute("users", userService.getUser());
         model.addAttribute("products", productService.getAll());
-        model.addAttribute("matches", matchService.getAll());
+        
         model.addAttribute("matchFixture", matchService.getAll().stream()
                 .filter(m -> m.getMatchStartTime().compareTo(LocalDateTime.now()) > 0).toList());
 
@@ -137,7 +142,7 @@ public class AdminController {
                     Player player = CommonFunc.parse(req.getRequestInfor(), Player.class);
                     clubName = player.getClub().getClubName();
                 } else if ("BLOG".equals(type)) {
-                    Blog blog = objectMapper.readValue(req.getRequestInfor(), Blog.class);
+                    // Blog blog = objectMapper.readValue(req.getRequestInfor(), Blog.class);
                     clubName = parts[3];
                 }
 
@@ -253,6 +258,17 @@ public class AdminController {
         model.addAttribute("revenueMonths", revenueByMonth.keySet());
         model.addAttribute("revenueValues", revenueByMonth.values());
 
+        List<Match> matches = matchService.getAll();
+        for (Match match : matches) {
+            int total = ticketService.getTotalTickets(match.getMatchId().toString());
+            int sold = ticketService.getSoldTickets(match.getMatchId().toString());
+    
+            match.setTotalTickets(total); // tạo field nếu cần
+            match.setSoldTickets(sold);
+        }
+        model.addAttribute("matches", matches);
+
+        
         return "AdminDashboard";
     }
 
@@ -262,12 +278,18 @@ public class AdminController {
             @RequestParam(name = "requestTitle", required = false) String requestTitle) {
         Request request = requestService.getById(requestId);
         String emailClub = "";
+        List<String> emaList = new ArrayList<>();
+        String textForSubscriber = "";
         if (status.equals("CONFIRM")) {
             switch (request.getRequestTitle().split("_")[1]) {
                 case "PLAYER":
                     Player player = CommonFunc.parse(request.getRequestInfor(), Player.class);
                     player = playerService.save(player);
                     emailClub = userService.getUserById(player.getClub().getUserId().toString()).getEmail();
+                    clubSubscriberRepo.findByClubClubId(player.getClub().getClubId()).stream().forEach(cs -> {
+                        emaList.add(cs.getEmail());
+                    });
+                    textForSubscriber = "YOU HAVE NEW FROM " + player.getClub().getClubName();
                     break;
                 case "BLOG":
                     Blog blog;
@@ -283,6 +305,13 @@ public class AdminController {
                                 .filter(c -> c.getClubName().equals(requestTitle.split("_")[3])).toList().get(0)
                                 .getUserId().toString())
                                 .getEmail();
+                        clubSubscriberRepo.findByClubClubId(clubService.getAll().stream()
+                                .filter(c -> c.getClubName().equals(requestTitle.split("_")[3])).toList().get(0)
+                                .getClubId()).stream().forEach(cs -> {
+                                    emaList.add(cs.getEmail());
+                                });
+
+                        textForSubscriber = "YOU HAVE NEW FROM " + requestTitle.split("_")[3];
                     } catch (JsonMappingException e) {
                         e.printStackTrace();
                     } catch (JsonProcessingException e) {
@@ -293,6 +322,11 @@ public class AdminController {
                 default:
                     break;
             }
+            for (String email : emaList) {
+                emailService.sendMail("chumlu2102@gmail.com", email,
+                        "[NEW FROM ]" + requestTitle.split("_")[3],
+                        textForSubscriber, null);
+            }
 
         }
 
@@ -301,6 +335,7 @@ public class AdminController {
 
         emailService.sendMail("chumlu2102@gmail.com", emailClub, "[RESULT OF REQUEST ]" + request.getRequestTitle(),
                 text, null);
+
         switch (status.toLowerCase()) {
             case "confirm":
                 request.setRequestStatus(RequestStatus.CONFIRM);
@@ -451,6 +486,13 @@ public class AdminController {
         User user = userService.getUserById(userId);
         user.setIsBan(!user.getIsBan());
         userService.save(user);
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/matches/update")
+    public String updateMatch(@ModelAttribute Match match) {
+        matchService.save(match);
+
         return "redirect:/admin";
     }
 

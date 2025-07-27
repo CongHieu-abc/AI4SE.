@@ -14,6 +14,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -36,6 +37,8 @@ public class Match {
     private String matchDescription;
     private String matchLinkLivestream;
 
+    private String matchReferenceInformation;
+
     private UUID matchMOM;
 
     @OneToMany(mappedBy = "match", fetch = FetchType.EAGER)
@@ -57,5 +60,11 @@ public class Match {
                 ", statsCount=" + (matchClubStats != null ? matchClubStats.size() : 0) +
                 "}";
     }
+
+    @Transient
+    private int totalTickets;
+
+    @Transient
+    private int soldTickets;
 
 }

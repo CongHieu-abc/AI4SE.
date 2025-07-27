@@ -175,7 +175,7 @@
 
           <h5 class="text-muted">Premier League</h5>
           <h3 th:text="${product.productName}"></h3>
-          <p class="product-price" th:text="'£' + ${product.productPrice}"></p>
+          <p class="product-price" th:text="${product.productPrice} + 'đ'"></p>
 
           <p class="mt-2">Color: <span>black</span></p>
           <div class="d-flex align-items-center mb-2">

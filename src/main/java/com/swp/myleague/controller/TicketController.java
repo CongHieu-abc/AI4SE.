@@ -1,6 +1,8 @@
 package com.swp.myleague.controller;
 
 import java.security.Principal;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -62,17 +64,26 @@ public class TicketController {
 
         model.addAttribute("ticketsJson", ticketsJson);
 
+        Map<String, Long> areaTotals = ticketService.getByMatchId(matchId).stream()
+                .collect(Collectors.groupingBy(
+                        ticket -> ticket.getTicketArea().toString(),
+                        Collectors.summingLong(ticket -> ticket.getTicketAmount())));
+
+        model.addAttribute("areaTotals", areaTotals);
+
         return "Ticket";
     }
 
     @PostMapping("/bookingticket")
-    public String postMethodName(HttpServletRequest req, @RequestParam(name = "ticketId") String ticketId, Model model, Principal principal)
+    public String postMethodName(HttpServletRequest req, @RequestParam(name = "ticketId") String ticketId, Model model,
+            Principal principal)
             throws Exception {
         User user = userService.findByUsername(principal.getName());
         Ticket ticket = ticketService.getById(ticketId);
         Double amount = ticket.getTicketPrice();
 
-        return "redirect:/payment/create-payment?amount=" + amount + "&orderInfo=Ticket:" + ticketId + "&email=" + user.getEmail();
+        return "redirect:/payment/create-payment?amount=" + amount + "&orderInfo=Ticket:" + ticketId + "&email="
+                + user.getEmail();
     }
 
 }
