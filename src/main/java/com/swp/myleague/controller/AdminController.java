@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +43,8 @@ import com.swp.myleague.model.entities.saleproduct.Orders;
 import com.swp.myleague.model.entities.saleproduct.Product;
 import com.swp.myleague.model.entities.saleproduct.ProductSize;
 import com.swp.myleague.model.entities.ticket.Ticket;
+import com.swp.myleague.model.entities.ticket.TicketArea;
+import com.swp.myleague.model.entities.ticket.TicketType;
 import com.swp.myleague.model.repo.ClubSubscriberRepo;
 import com.swp.myleague.model.service.EmailService;
 import com.swp.myleague.model.service.RequestService;
@@ -55,6 +58,10 @@ import com.swp.myleague.model.service.saleproductservice.ProductService;
 import com.swp.myleague.model.service.ticketservice.TicketService;
 
 import jakarta.servlet.http.HttpSession;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -496,4 +503,49 @@ public class AdminController {
         return "redirect:/admin";
     }
 
+    @PostMapping("/tickets/update")
+    public String updateTicket(@ModelAttribute TicketDTO ticketDTO) {
+        Ticket ticket = new Ticket();
+        ticket.setTicketId(ticketDTO.getTicketId());
+        ticket.setTicketPrice(ticketDTO.getTicketPrice());
+        ticket.setTicketArea(ticketDTO.getTicketArea());
+        ticket.setTicketAmount(ticketDTO.getTicketAmount());
+        ticket.setTicketTitle(ticketDTO.getTicketTitle());
+        ticket.setTicketType(ticketDTO.getTicketType());
+        ticket.setMatch(matchService.getById(ticketDTO.getMatchId()));
+        ticket = ticketService.save(ticket);
+        System.out.println();
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/product/update")
+    public String updateProduct(@ModelAttribute Product product, @RequestParam(name = "newProductImgPath", required = false) String newProductImgPath) {
+        if (newProductImgPath != null && !newProductImgPath.isBlank()) {
+            product.setProductImgPath(newProductImgPath);
+        }
+        product.setProductSize(ProductSize.L);
+        System.out.println();
+        productService.save(product);
+        return "redirect:/admin";
+    }
+    
+    
+
+}
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+class TicketDTO  {
+    UUID ticketId;
+    String ticketTitle;
+    Double ticketPrice;
+    Integer ticketAmount;
+    TicketType ticketType;
+
+    TicketArea ticketArea;
+
+    String matchId;
+    
 }
