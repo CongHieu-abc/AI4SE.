@@ -13,7 +13,7 @@ import org.springframework.web.client.RestTemplate;
 
 @Service
 public class GeminiClient {
-    private static final String API_KEY = "AIzaSyDFFshbhl_6W7Xngy839QldOC32N-P7lrY"; // lấy từ Google AI Studio
+    private static final String API_KEY = <>; // lấy từ Google AI Studio
     private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemma-3n-e2b-it:generateContent?key=" + API_KEY;
 
     @Autowired RestTemplate restTemplate;
@@ -44,4 +44,5 @@ public class GeminiClient {
         }
     }
 }
+
 
