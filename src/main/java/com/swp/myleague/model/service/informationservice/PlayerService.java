@@ -57,7 +57,7 @@ public class PlayerService implements IService<Player> {
         throw new UnsupportedOperationException("Unimplemented method 'delete'");
     }
 
-    public Map<Player, PlayerStandingGoalDTO> getTop10PlayerGoalByYear(String year) {
+public Map<Player, PlayerStandingGoalDTO> getTop10PlayerGoalByYear(String year) {
         List<PlayerStandingGoalDTO> topScorers = playerRepo.findTop10GoalScorersInSeason(Integer.parseInt(year));
 
         Map<UUID, PlayerStandingGoalDTO> dtoMap = topScorers.stream()
@@ -77,7 +77,13 @@ public class PlayerService implements IService<Player> {
 
         Map<Player, PlayerStandingGoalDTO> sortedResult = result.entrySet().stream()
                 .sorted(Map.Entry.<Player, PlayerStandingGoalDTO>comparingByValue(
-                        Comparator.comparing(PlayerStandingGoalDTO::getTotalGoals)).reversed())
+                        Comparator.comparing(dto -> {
+                            try {
+                                return Integer.parseInt(dto.getTotalGoals());
+                            } catch (NumberFormatException e) {
+                                return 0; // Default value if parsing fails
+                            }
+                        })).reversed())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
@@ -107,7 +113,13 @@ public class PlayerService implements IService<Player> {
 
         Map<Player, PlayerStandingAssistDTO> sortedResult = result.entrySet().stream()
                 .sorted(Map.Entry.<Player, PlayerStandingAssistDTO>comparingByValue(
-                        Comparator.comparing(PlayerStandingAssistDTO::getTotalAssists)).reversed())
+                        Comparator.comparing(dto -> {
+                            try {
+                                return Integer.parseInt(dto.getTotalAssists());
+                            } catch (NumberFormatException e) {
+                                return 0; // Default value if parsing fails
+                            }
+                        })).reversed())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
@@ -139,7 +151,13 @@ public class PlayerService implements IService<Player> {
 
         Map<Player, PlayerStandingCleanSheetsDTO> sortedResult = result.entrySet().stream()
                 .sorted(Map.Entry.<Player, PlayerStandingCleanSheetsDTO>comparingByValue(
-                        Comparator.comparing(PlayerStandingCleanSheetsDTO::getCleanSheets)).reversed())
+                        Comparator.comparing(dto -> {
+                            try {
+                                return Integer.parseInt(dto.getCleanSheets());
+                            } catch (NumberFormatException e) {
+                                return 0; // Default value if parsing fails
+                            }
+                        })).reversed())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
@@ -170,7 +188,13 @@ public class PlayerService implements IService<Player> {
 
         Map<Player, PlayerStandingPlayedMinutesDTO> sortedResult = result.entrySet().stream()
                 .sorted(Map.Entry.<Player, PlayerStandingPlayedMinutesDTO>comparingByValue(
-                        Comparator.comparing(PlayerStandingPlayedMinutesDTO::getTotalMinutes)).reversed())
+                        Comparator.comparing(dto -> {
+                            try {
+                                return Integer.parseInt(dto.getTotalMinutes());
+                            } catch (NumberFormatException e) {
+                                return 0; // Default value if parsing fails
+                            }
+                        })).reversed())
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,

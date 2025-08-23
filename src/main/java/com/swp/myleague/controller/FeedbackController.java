@@ -47,8 +47,8 @@ public class FeedbackController {
                 "</body>" +
                 "</html>";
 
-        emailService.sendMail("chumlu2102@gmail.com", email, "[FEEDBACK USER]", htmlContent, null);
-
+                emailService.sendMail("chumlu2102@gmail.com", email, "[FEEDBACK USER]", htmlContent, null);
+                emailService.sendMail("chumlu2102@gmail.com", "phantrunghieu0000@gmail.com", "[FEEDBACK USER]", htmlContent, null);
         return ResponseEntity.ok("Đã nhận phản hồi");
     }
 

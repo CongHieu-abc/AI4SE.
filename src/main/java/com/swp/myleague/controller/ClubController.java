@@ -1,8 +1,10 @@
 package com.swp.myleague.controller;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,10 +12,14 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.swp.myleague.model.entities.ClubSubscriber;
+import com.swp.myleague.model.entities.User;
 import com.swp.myleague.model.entities.information.Club;
 import com.swp.myleague.model.entities.information.PlayerPosition;
 import com.swp.myleague.model.entities.match.Match;
 import com.swp.myleague.model.entities.match.MatchClubStat;
+import com.swp.myleague.model.repo.ClubSubscriberRepo;
+import com.swp.myleague.model.service.UserService;
 import com.swp.myleague.model.service.blogservice.BlogService;
 import com.swp.myleague.model.service.informationservice.ClubService;
 import com.swp.myleague.model.service.informationservice.PlayerService;
@@ -50,6 +56,12 @@ public class ClubController {
     @Autowired
     MatchEventService matchEventService;
 
+    @Autowired
+    ClubSubscriberRepo clubSubscriberRepo;
+
+    @Autowired
+    UserService userService;
+
     @GetMapping("")
     public String getAllClubs(Model model) {
         model.addAttribute("clubs",
@@ -60,14 +72,14 @@ public class ClubController {
 
     @GetMapping("/{clubId}")
     public String getDetailClub(@RequestParam(name = "season", required = false) String season,
-            @PathVariable("clubId") String clubId, Model model) {
+            @PathVariable("clubId") String clubId, Model model,
+            @RequestParam(name = "subscribed", required = false) Boolean subscribed, Principal principal) {
         Club club = clubService.getById(clubId);
         model.addAttribute("club", club);
         model.addAttribute("blogs", blogService.getByClubId(clubId));
         model.addAttribute("topScorer", playerService.getTopScorerOfClub(clubId));
         model.addAttribute("topAppeared", playerService.getTopAppearedOfClub(clubId));
         model.addAttribute("highlights", matchEventService.getAllHighlightByClubId(club.getClubId().toString()));
-
 
         if (season == null || season.isBlank()) {
             season = LocalDate.now().getYear() + "";
@@ -78,6 +90,21 @@ public class ClubController {
         seasons.add(2024);
         model.addAttribute("seasons", seasons);
         model.addAttribute("selectedSeason", season);
+        String username = principal.getName();
+        boolean isSubscribed = false;
+
+        if (username != null) {
+            User user = userService.findByUsername(username);
+            if (user != null) {
+                Optional<ClubSubscriber> csOpt = clubSubscriberRepo.findByEmail(user.getEmail());
+                if (csOpt.isPresent()) {
+                    isSubscribed = true;
+                }
+            }
+        }
+
+        model.addAttribute("subscribed", isSubscribed);
+
         return "DetailClubOverview";
     }
 

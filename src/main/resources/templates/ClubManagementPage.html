@@ -14,7 +14,6 @@
         }
 
         .header {
-            background: linear-gradient(to right, #c70101, #6c0000);
             color: white;
             padding: 2rem 1rem;
             text-align: center;
@@ -54,7 +53,7 @@
     <div th:replace="fragments/header :: siteHeader"></div>
     <div th:replace="fragments/chatbox :: chatBoxFragment"></div>
 
-    <div class="header">
+    <div class="header" th:style="'background: linear-gradient(to right, ' + ${club.clubPrimaryColor} + ', ' + ${club.clubSecondaryColor} + ');'">
         <img th:src="@{{logo}(logo=${club.clubLogoPath})}" alt="Club Logo">
         <h1 th:text="${club.clubName}">Manchester United</h1>
         <p>Founded: 1878</p>

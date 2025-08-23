@@ -72,9 +72,23 @@ public class MatchController {
     public String getAllMatch(@RequestParam(name = "search", required = false) String search,
             @RequestParam(name = "searchPlayerName", required = false) String searchPlayerName,
             @RequestParam(name = "searchClubName", required = false) String searchClubName,
+            @RequestParam(name = "season", required = false) String season,
             Model model) {
         List<Match> matcheList = matchService.getAll().stream()
                 .filter(m -> m.getMatchStartTime().compareTo(LocalDateTime.now()) < 0).toList();
+        
+        // Lọc theo mùa giải
+        if (season != null && !season.isBlank()) {
+            try {
+                int year = Integer.parseInt(season);
+                matcheList = matcheList.stream()
+                    .filter(m -> m.getMatchStartTime().getYear() == year)
+                    .toList();
+            } catch (NumberFormatException e) {
+                // Nếu season không phải số, bỏ qua filter này
+            }
+        }
+        
         if (search != null && !search.isBlank()) {
             matcheList = matcheList.stream().filter(m -> m.getMatchDescription().contains(search)).toList();
         }
@@ -90,6 +104,7 @@ public class MatchController {
         model.addAttribute("searchPlayerName", searchPlayerName);
         model.addAttribute("searchClubName", searchClubName);
         model.addAttribute("search", search);
+        model.addAttribute("season", season);
 
         return "Match";
     }
@@ -147,9 +162,23 @@ public class MatchController {
     public String getFixture(@RequestParam(name = "search", required = false) String search,
             @RequestParam(name = "searchPlayerName", required = false) String searchPlayerName,
             @RequestParam(name = "searchClubName", required = false) String searchClubName,
+            @RequestParam(name = "season", required = false) String season,
             Model model) {
         List<Match> matcheList = matchService.getAll().stream()
                 .filter(m -> m.getMatchStartTime().compareTo(LocalDateTime.now()) > 0).toList();
+        
+        // Lọc theo mùa giải
+        if (season != null && !season.isBlank()) {
+            try {
+                int year = Integer.parseInt(season);
+                matcheList = matcheList.stream()
+                    .filter(m -> m.getMatchStartTime().getYear() == year)
+                    .toList();
+            } catch (NumberFormatException e) {
+                // Nếu season không phải số, bỏ qua filter này
+            }
+        }
+        
         if (search != null && !search.isBlank()) {
             matcheList = matcheList.stream().filter(m -> m.getMatchDescription().contains(search)).toList();
         }
@@ -165,6 +194,7 @@ public class MatchController {
         model.addAttribute("searchPlayerName", searchPlayerName);
         model.addAttribute("searchClubName", searchClubName);
         model.addAttribute("search", search);
+        model.addAttribute("season", season);
         
         return "Fixture";
     }

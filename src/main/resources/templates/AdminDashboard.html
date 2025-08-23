@@ -229,7 +229,6 @@
                                     <tr>
                                         <th>Name</th>
                                         <th>Description</th>
-                                        <th>Size</th>
                                         <th>Price ($)</th>
                                         <th>Amount</th>
                                         <th>Image</th>
@@ -239,7 +238,6 @@
                                     <tr th:each="product : ${products}">
                                         <td th:text="${product.productName}">Name</td>
                                         <td th:text="${product.productDescription}">Description</td>
-                                        <td th:text="${product.productSize}">Size</td>
                                         <td th:text="${product.productPrice}">0.0</td>
                                         <td th:text="${product.productAmount}">0</td>
                                         <td><img th:src="@{{img}(img=${product.productImgPath})}" width="40"></td>
@@ -614,14 +612,12 @@
                                                 <td>Standard</td>
                                                 <td>
                                                     <input type="number" class="form-control ticket-quantity" min="0"
-                                                        value="0" th:attr="data-area=${area}, data-type='Standard'"
-                                                        onchange="updateTicketValues('Standard')" />
+                                                        value="0" th:attr="data-area=${area}, data-type='Standard'" />
                                                 </td>
                                                 <td>
                                                     <input type="number" class="form-control ticket-price" min="0"
                                                         step="0.01" value="0.00"
-                                                        th:attr="data-area=${area}, data-type='Standard'"
-                                                        onchange="updateTicketValues('Standard')" />
+                                                        th:attr="data-area=${area}, data-type='Standard'" />
                                                 </td>
                                             </tr>
                                             <!-- VIP Tickets Row -->
@@ -631,14 +627,12 @@
                                                 <td>VIP</td>
                                                 <td>
                                                     <input type="number" class="form-control ticket-quantity" min="0"
-                                                        value="0" th:attr="data-area=${area}, data-type='VIP'"
-                                                        onchange="updateTicketValues('VIP')" />
+                                                        value="0" th:attr="data-area=${area}, data-type='VIP'" />
                                                 </td>
                                                 <td>
                                                     <input type="number" class="form-control ticket-price" min="0"
                                                         step="0.01" value="0.00"
-                                                        th:attr="data-area=${area}, data-type='VIP'"
-                                                        onchange="updateTicketValues('VIP')" />
+                                                        th:attr="data-area=${area}, data-type='VIP'" />
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -877,14 +871,7 @@
                         <textarea class="form-control mb-2" name="productDescription" placeholder="Description"
                             required></textarea>
 
-                        <select class="form-select mb-2" name="productSize" required>
-                            <option value="" selected disabled>Select Size</option>
-                            <option value="S">S</option>
-                            <option value="M">M</option>
-                            <option value="L">L</option>
-                            <option value="XL">XL</option>
-                            <option value="XXL">XXL</option>
-                        </select>
+
 
                         <select class="form-select mb-2" name="categoryProduct" required>
                             <option value="" selected disabled>Select category</option>
@@ -1313,6 +1300,35 @@
         }
     </script>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Gắn sự kiện cho tất cả các ô quantity
+            document.querySelectorAll('.ticket-quantity').forEach(function(input) {
+                input.addEventListener('input', function() {
+                    const type = this.getAttribute('data-type');
+                    const allInputs = document.querySelectorAll(`.ticket-quantity[data-type='${type}']`);
+                    // Nếu là ô đầu tiên trong nhóm
+                    if (this === allInputs[0]) {
+                        const value = this.value;
+                        allInputs.forEach(i => i.value = value);
+                    }
+                    // Nếu không phải ô đầu tiên, không làm gì cả
+                });
+            });
+
+            // Gắn sự kiện cho tất cả các ô price
+            document.querySelectorAll('.ticket-price').forEach(function(input) {
+                input.addEventListener('input', function() {
+                    const type = this.getAttribute('data-type');
+                    const allInputs = document.querySelectorAll(`.ticket-price[data-type='${type}']`);
+                    if (this === allInputs[0]) {
+                        const value = this.value;
+                        allInputs.forEach(i => i.value = value);
+                    }
+                });
+            });
+        });
+    </script>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

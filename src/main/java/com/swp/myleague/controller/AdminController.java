@@ -38,6 +38,7 @@ import com.swp.myleague.model.entities.blog.Blog;
 import com.swp.myleague.model.entities.blog.BlogCategory;
 import com.swp.myleague.model.entities.information.Player;
 import com.swp.myleague.model.entities.match.Match;
+import com.swp.myleague.model.entities.saleproduct.CategoryProduct;
 import com.swp.myleague.model.entities.saleproduct.OrderStatus;
 import com.swp.myleague.model.entities.saleproduct.Orders;
 import com.swp.myleague.model.entities.saleproduct.Product;
@@ -450,9 +451,10 @@ public class AdminController {
     public String addProduct(
             @RequestParam("productName") String name,
             @RequestParam("productDescription") String description,
-            @RequestParam("productSize") String size,
+            @RequestParam(name="productSize",required = false) String size,
             @RequestParam("productPrice") String price,
             @RequestParam("productAmount") String amount,
+            @RequestParam("categoryProduct") String category,
             @RequestParam("productImage") MultipartFile productImage,
             Principal principal) {
 
@@ -466,9 +468,12 @@ public class AdminController {
         product.setProductSize(java.util.Arrays.stream(ProductSize.values())
                 .filter(s -> s.name().equalsIgnoreCase(size))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Invalid product size: " + size)));
+                .orElse(ProductSize.L));
         product.setProductPrice(Double.parseDouble(price));
         product.setProductAmount(Integer.parseInt(amount));
+        
+        // Set category cho product
+        product.setCategoryProduct(CategoryProduct.valueOf(category));
 
         // Xử lý ảnh sản phẩm
         if (!productImage.isEmpty()) {
@@ -523,8 +528,9 @@ public class AdminController {
         if (newProductImgPath != null && !newProductImgPath.isBlank()) {
             product.setProductImgPath(newProductImgPath);
         }
-        product.setProductSize(ProductSize.L);
-        System.out.println();
+        // Đảm bảo category được giữ nguyên từ form
+        // product.setProductSize(ProductSize.L); // Comment out vì có thể ghi đè giá trị từ form
+        System.out.println("Updating product: " + product.getProductName() + " with category: " + product.getCategoryProduct());
         productService.save(product);
         return "redirect:/admin";
     }

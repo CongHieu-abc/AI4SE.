@@ -1,6 +1,7 @@
 package com.swp.myleague.model.repo;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,5 +13,7 @@ import com.swp.myleague.model.entities.ClubSubscriber;
 public interface ClubSubscriberRepo extends JpaRepository<ClubSubscriber, UUID> {
 
     List<ClubSubscriber> findByClubClubId(UUID clubId);
+
+    Optional<ClubSubscriber> findByEmail(String email);
     
 }

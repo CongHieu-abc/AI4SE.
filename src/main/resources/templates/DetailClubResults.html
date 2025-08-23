@@ -65,7 +65,7 @@
 <body>
     <div th:replace="fragments/header :: siteHeader"></div>
     <div th:replace="fragments/chatbox :: chatBoxFragment"></div>
-    <div class="club-header">
+    <div class="club-header"th:style="'background: linear-gradient(to right, ' + ${club.clubPrimaryColor} + ', ' + ${club.clubSecondaryColor} + ');'">
         <img th:src="@{${club.clubLogoPath}}" alt="Logo" style="width: 80px; height: 80px; object-fit: contain;" />
         <h1 class="mb-1" th:text="${club.clubName}">Club Name</h1>
         <p class="mb-0">

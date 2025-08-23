@@ -316,9 +316,23 @@
     <!-- Filter form giống như Fixture -->
     <div class="filter-form">
       <form class="row g-3" method="get" action="/match">
+        <!-- Mùa giải -->
+        <div class="col-lg-2 col-md-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-calendar3 me-1"></i>Mùa giải
+          </label>
+          <select name="season" class="form-select" onchange="this.form.submit()">
+            <option value="" th:selected="${season == null or season == ''}">Tất cả mùa</option>
+            <option value="2024" th:selected="${season == '2024'}">Mùa 2024</option>
+            <option value="2025" th:selected="${season == '2025'}">Mùa 2025</option>
+          </select>
+        </div>
+
         <!-- Vòng đấu -->
-        <div class="col-lg-3 col-md-4">
-          <label class="form-label fw-semibold">Vòng đấu</label>
+        <div class="col-lg-2 col-md-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-trophy me-1"></i>Vòng đấu
+          </label>
           <select name="search" class="form-select" onchange="this.form.submit()">
             <option value="" th:selected="${search == null or search == ''}">Tất cả các vòng</option>
             <option th:each="i : ${#numbers.sequence(1,14)}" th:value="${'Vòng ' + i}" th:text="${'Vòng ' + i}" th:selected="${search == 'Vòng ' + i}"></option>
@@ -326,21 +340,27 @@
         </div>
 
         <!-- Cầu thủ -->
-        <div class="col-lg-4 col-md-4">
-          <label class="form-label fw-semibold">Tên cầu thủ</label>
+        <div class="col-lg-3 col-md-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-person me-1"></i>Tên cầu thủ
+          </label>
           <input type="text" name="searchPlayerName" placeholder="Nhập tên cầu thủ" class="form-control" th:value="${searchPlayerName}" />
         </div>
 
         <!-- Câu lạc bộ -->
-        <div class="col-lg-4 col-md-4">
-          <label class="form-label fw-semibold">Tên câu lạc bộ</label>
+        <div class="col-lg-3 col-md-3">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-shield me-1"></i>Tên câu lạc bộ
+          </label>
           <input type="text" name="searchClubName" placeholder="Nhập tên câu lạc bộ" class="form-control" th:value="${searchClubName}" />
         </div>
 
         <!-- Nút -->
-        <div class="col-lg-1 col-md-12">
+        <div class="col-lg-2 col-md-12">
           <label class="form-label d-none d-lg-block">&nbsp;</label>
-          <button type="submit" class="btn btn-filter w-100">Lọc</button>
+          <button type="submit" class="btn btn-filter w-100">
+            <i class="bi bi-funnel me-1"></i>Lọc kết quả
+          </button>
         </div>
       </form>
     </div>

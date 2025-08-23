@@ -445,16 +445,27 @@
 
 <body>
     <div th:replace="fragments/header :: siteHeader"></div>
-    <div th:replace="fragments/chatbox :: chatBoxFragment"></div>
+
     <div class="container">
         <!-- Nút hành động cập nhật trận đấu -->
-        <div class="d-flex justify-content-end mb-3"
-            th:if="${isAdmin and match.matchStartTime.isBefore(T(java.time.LocalDateTime).now())}">
-            <button class="btn btn-primary btn-sm me-2">
-                <i class="bi bi-pencil-square me-1"></i>
-                Cập nhật trận đấu
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-2 mb-4"
+            th:if="${isAdmin}">
+            <button class="btn btn-warning btn-sm" 
+                    th:data-id="${match.matchId}"
+                    th:data-title="${match.matchTitle}"
+                    th:data-start="${match.matchStartTime}"
+                    th:data-description="${match.matchDescription != null ? match.matchDescription : 'Không có mô tả'}"
+                    th:data-link="${match.matchLinkLivestream != null ? match.matchLinkLivestream : ''}"
+                    th:data-referenceinfor="${match.matchReferenceInformation != null ? match.matchReferenceInformation : ''}"
+                    onclick="openEditMatchModal(this)">
+                <i class="bi bi-pencil me-1"></i>
+                Chỉnh sửa trận đấu
             </button>
-            <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#addHighlightModal">
+            <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#uploadLineupModal">
+                <i class="bi bi-upload me-1"></i>
+                Upload Lineup
+            </button>
+            <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addHighlightModal">
                 <i class="bi bi-plus-circle me-1"></i>
                 Thêm highlight
             </button>
@@ -506,8 +517,17 @@
         <!-- Trọng tài trận đấu -->
         <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white">
             <h4><i class="bi bi-person-badge me-2"></i>Trọng tài trận đấu</h4>
-            <p th:utext="${#strings.replace(match.matchReferenceInformation, '\n', '<br/>')}" class="fs-6 mb-0"></p>
+            <div th:if="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}" 
+                 class="fs-6 mb-0">
+                <pre th:text="${match.matchReferenceInformation}" 
+                     style="white-space: pre-line; font-family: inherit; font-size: inherit; margin: 0; background: none; border: none; padding: 0;"></pre>
+            </div>
+            <div th:unless="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}" 
+                 class="text-muted fst-italic fs-6">
+                <i class="bi bi-exclamation-circle me-2"></i>Chưa có thông tin trọng tài
+            </div>
         </div>
+
 
         <!-- Cầu thủ xuất sắc nhất trận -->
         <div class="section highlight-box slide-up p-4 mb-4 shadow-sm rounded border bg-white">
@@ -601,7 +621,7 @@
         </div>
 
         <!-- Timeline -->
-        <div class="timeline-line mt-5" th:if="${match.matchEvents != null}">
+      <div class="timeline-line mt-5" th:if="${match.matchEvents != null}">
             <div th:each="event : ${match.matchEvents}" class="timeline-point"
                 th:style="'left:' + (${event.matchEventMinute} * 100 / 95) + '%'">
                 <img th:src="@{'/images/logos/' + ${event.matchEventType.name().toLowerCase()} + '.png'}" alt="Icon" />
@@ -984,6 +1004,82 @@
             </div>
         </div>
 
+        <!-- Edit Match Modal -->
+        <div class="modal fade" id="editMatchModal" tabindex="-1" aria-labelledby="editMatchModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="editMatchForm" th:action="@{/admin/matches/update}" method="post">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editMatchModalLabel">
+                                <i class="bi bi-pencil-square me-2"></i>Chỉnh sửa trận đấu
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="matchId" id="editMatchId" />
+                            <div class="mb-3">
+                                <label for="redirectSelect" class="form-label">
+                                    <i class="bi bi-arrow-return-left me-1"></i>Sau khi cập nhật, quay lại:
+                                </label>
+                                <select class="form-select" name="redirectTo" id="redirectSelect">
+                                    <option value="matches">Trang danh sách trận đấu</option>
+                                    <option value="detail">Trang chi tiết trận này</option>
+                                    <option value="admin">Trang quản trị</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="editMatchTitle" class="form-label">
+                                    <i class="bi bi-card-text me-1"></i>Tiêu đề trận đấu
+                                </label>
+                                <input type="text" class="form-control" name="matchTitle" id="editMatchTitle" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="editMatchTime" class="form-label">
+                                    <i class="bi bi-clock me-1"></i>Thời gian bắt đầu
+                                </label>
+                                <input type="datetime-local" class="form-control" name="matchStartTime" id="editMatchTime" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="editMatchDescription" class="form-label">
+                                    <i class="bi bi-text-paragraph me-1"></i>Mô tả trận đấu
+                                </label>
+                                <textarea class="form-control" name="matchDescription" id="editMatchDescription" rows="3" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="editMatchLink" class="form-label">
+                                    <i class="bi bi-link-45deg me-1"></i>Link livestream
+                                </label>
+                                <input type="url" class="form-control" name="matchLinkLivestream" id="editMatchLink" 
+                                       placeholder="https://example.com/livestream" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="editMatchReferenceInformation" class="form-label">
+                                    <i class="bi bi-info-circle me-1"></i>Thông tin trọng tài
+                                </label>
+                                <textarea class="form-control" name="matchReferenceInformation" 
+                                          id="editMatchReferenceInformation" rows="5" 
+                                          placeholder="Trọng tài chính: ...&#10;Trợ lý trọng tài 1: ..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="bi bi-x-circle me-1"></i>Hủy
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-1"></i>Cập nhật trận đấu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
         <!-- Add Highlight Modal -->
         <div class="modal fade" id="addHighlightModal" tabindex="-1" aria-labelledby="addHighlightModalLabel"
             aria-hidden="true">
@@ -1140,6 +1236,41 @@
             item.style.animationDelay = (index * 0.1) + 's';
             item.classList.add('fade-in');
         });
+
+        // Hàm mở modal chỉnh sửa trận đấu
+        function openEditMatchModal(button) {
+            const matchId = button.getAttribute('data-id');
+            const matchTitle = button.getAttribute('data-title');
+            const matchStart = button.getAttribute('data-start');
+            const matchDescription = button.getAttribute('data-description');
+            const matchLink = button.getAttribute('data-link');
+            const referenceInfo = button.getAttribute('data-referenceinfor');
+            
+            // Điền dữ liệu vào form
+            document.getElementById('editMatchId').value = matchId;
+            document.getElementById('editMatchTitle').value = matchTitle;
+            document.getElementById('editMatchDescription').value = matchDescription || 'Không có mô tả';
+            document.getElementById('editMatchLink').value = matchLink || '';
+            document.getElementById('editMatchReferenceInformation').value = referenceInfo || '';
+            
+            // Xử lý format thời gian cho datetime-local input
+            if (matchStart) {
+                // Chuyển từ ISO string sang format datetime-local (YYYY-MM-DDTHH:mm)
+                const date = new Date(matchStart);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                
+                const formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+                document.getElementById('editMatchTime').value = formattedDateTime;
+            }
+            
+            // Mở modal
+            const modal = new bootstrap.Modal(document.getElementById('editMatchModal'));
+            modal.show();
+        }
     </script>
 </body>
 
