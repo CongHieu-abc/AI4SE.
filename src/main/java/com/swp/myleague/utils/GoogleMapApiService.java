@@ -11,7 +11,7 @@ import org.springframework.web.util.UriUtils;
 @Service
 public class GoogleMapApiService {
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String apiKey = "AIzaSyBamXOpGnhqjB8a-ZlMuF47JSGdMnhb4OY";
+    private final String apiKey = <>;
 
     public Map<String, Object> getLatLngFromAddress(String address) {
         String url = "https://maps.googleapis.com/maps/api/geocode/json?address=" +
@@ -23,3 +23,4 @@ public class GoogleMapApiService {
         return response.getBody(); // bạn có thể map lại thành DTO nếu muốn
     }
 }
+
