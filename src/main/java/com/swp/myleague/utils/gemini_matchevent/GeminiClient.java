@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -13,9 +14,13 @@ import org.springframework.web.client.RestTemplate;
 
 @Service
 public class GeminiClient {
-    private static final String API_KEY = <>; // lấy từ Google AI Studio
-    private static final String API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemma-3n-e2b-it:generateContent?key=" + API_KEY;
 
+    @Value("${gemini.api.key}")
+    private String API_KEY;
+
+    @Value("${openai.api.url}")
+    private String API_URL;
+    
     @Autowired RestTemplate restTemplate;
 
     public String generate(String prompt) {
@@ -44,5 +49,4 @@ public class GeminiClient {
         }
     }
 }
-
 
