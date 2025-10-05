@@ -33,4 +33,4 @@ build/
 .vscode/
 
 ### env ###
-/Applications/src_code/football-leauge-fa2025/src/main/resources/application.properties 
+/src/main/resources/application.properties
