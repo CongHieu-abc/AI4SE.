@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -125,6 +126,7 @@
                 opacity: 0;
                 transform: translateY(40px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -163,6 +165,11 @@
             <input type="text" name="username" class="form-control" placeholder="Tên đăng nhập" required>
             <input type="password" name="password" class="form-control" placeholder="Mật khẩu" required>
             <button type="submit" class="btn-login">ĐĂNG NHẬP</button>
+            <div class="ism-social-login">
+                <a href="http://localhost:8080/oauth2/authorization/google" class="btn ism-google-button">
+                    <img th:src="@{/images/icon-google.svg}" alt=""> Login with Google
+                </a>
+            </div>
             <a th:href="@{/auth/forgot-password-form}">Quên mật khẩu?</a>
             <a th:href="@{/auth/signup}">Chưa có tài khoản? Đăng ký ngay</a>
         </form>
@@ -173,4 +180,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
