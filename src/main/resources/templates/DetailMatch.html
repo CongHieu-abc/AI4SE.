@@ -10,8 +10,10 @@
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(to bottom right, #f8f9fa, #f0f0f5);
-            color: #00ff87;
+            background: linear-gradient(to bottom right, #0f0f0f, #1a1a1a);
+            /* Dark gradient background */
+            color: #f5f5f5 !important;
+            /* Light text for readability */
             overflow-x: hidden;
         }
 
@@ -25,6 +27,7 @@
             opacity: 0;
             animation: slideUp 0.8s ease forwards;
         }
+
 
         @keyframes fadeIn {
             to {
@@ -41,6 +44,7 @@
 
         .scoreboard {
             background: linear-gradient(135deg, #00ff87 0%, #000000 100%);
+            /* Green to black gradient */
             color: white;
             padding: 40px 20px;
             border-radius: 16px;
@@ -62,9 +66,11 @@
             font-weight: bold;
         }
 
+
         /* Phần style chuyên nghiệp cho các section chính */
         .section {
-            background-color: #fff;
+            background-color: #2a2a2a !important;
+            /* Darker section background */
             padding: 1.5rem;
             margin-top: 1.5rem;
             border-radius: 0.8rem;
@@ -75,16 +81,19 @@
             letter-spacing: 0.05em;
             font-weight: 700;
             margin-bottom: 1.2rem;
-            border-bottom: 2px solid #30003a;
+            border-bottom: 2px solid #00ff87;
+            /* Green underline */
             padding-bottom: 0.3rem;
-            color: #30003a;
+            color: #00ff87;
+            /* Green text */
         }
 
         /* Style cho box highlight Man of the Match */
         .highlight-box {
-            background-color: #fffbea;
-            border: 2px solid #ffc107;
-            /* vàng chuyên nghiệp */
+            background-color: #2d2d2d;
+            /* Darker background for highlight */
+            border: 2px solid #00ff87;
+            /* Green border */
         }
 
         /* Nút button nhỏ với hiệu ứng hover */
@@ -199,7 +208,8 @@
 
         .timeline-line {
             height: 4px;
-            background-color: #30003a;
+            background-color: #00ff87;
+            /* Green timeline line */
             position: relative;
             margin: 30px 0 40px;
             border-radius: 2px;
@@ -222,7 +232,8 @@
 
         .timeline-point span {
             font-size: 13px;
-            color: #30003a;
+            color: #00ff87;
+            /* Green text for event minutes */
             font-weight: 600;
         }
 
@@ -238,6 +249,7 @@
             align-items: center;
             margin-top: 20px;
         }
+
 
         .formation-row {
             display: flex;
@@ -265,12 +277,14 @@
             /* Giới hạn tối đa cho box */
             box-sizing: border-box;
             transition: all 0.3s ease;
+            color: #00ff87 !important;
         }
 
         .player:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-            background-color: rgba(48, 0, 58, 0.1);
+            background-color: rgba(0, 255, 135, 0.1);
+            /* Light green hover effect */
         }
 
         /* Nếu chỉ có 1 cầu thủ, không cần flex:1 để không giãn đầy ra */
@@ -315,7 +329,8 @@
             padding: 15px;
             border-radius: 12px;
             background: linear-gradient(135deg, rgba(48, 0, 58, 0.1), rgba(95, 0, 105, 0.1));
-            border-left: 5px solid #30003a;
+            border-left: 5px solid #00ff87;
+            /* Green border */
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -360,9 +375,11 @@
             box-sizing: border-box;
         }
 
-        .substitutes .player:hover {
-            background-color: #fff3cd;
-            border-color: #ffca2c;
+        .substitutes .player {
+            background-color: #2d2d2d;
+            /* Dark background for substitutes */
+            border: 1px solid #00ff87;
+            /* Green border */
         }
 
         /* Subtitle cho dự bị */
@@ -379,10 +396,12 @@
 
         .stat-item {
             transition: all 0.3s ease;
+            color: #00ff87 !important;
         }
 
         .stat-item:hover {
-            background-color: #e9ecef;
+            background-color: rgba(0, 255, 135, 0.1);
+            /* Green highlight on hover */
             transform: scale(1.02);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
@@ -448,16 +467,13 @@
 
     <div class="container">
         <!-- Nút hành động cập nhật trận đấu -->
-        <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-2 mb-4"
-            th:if="${isAdmin}">
-            <button class="btn btn-warning btn-sm" 
-                    th:data-id="${match.matchId}"
-                    th:data-title="${match.matchTitle}"
-                    th:data-start="${match.matchStartTime}"
-                    th:data-description="${match.matchDescription != null ? match.matchDescription : 'Không có mô tả'}"
-                    th:data-link="${match.matchLinkLivestream != null ? match.matchLinkLivestream : ''}"
-                    th:data-referenceinfor="${match.matchReferenceInformation != null ? match.matchReferenceInformation : ''}"
-                    onclick="openEditMatchModal(this)">
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-2 mb-4" th:if="${isAdmin}">
+            <button class="btn btn-warning btn-sm" th:data-id="${match.matchId}" th:data-title="${match.matchTitle}"
+                th:data-start="${match.matchStartTime}"
+                th:data-description="${match.matchDescription != null ? match.matchDescription : 'Không có mô tả'}"
+                th:data-link="${match.matchLinkLivestream != null ? match.matchLinkLivestream : ''}"
+                th:data-referenceinfor="${match.matchReferenceInformation != null ? match.matchReferenceInformation : ''}"
+                onclick="openEditMatchModal(this)">
                 <i class="bi bi-pencil me-1"></i>
                 Chỉnh sửa trận đấu
             </button>
@@ -494,7 +510,7 @@
         </div>
 
         <!-- Thông tin trận đấu -->
-        <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white">
+        <div class="section slide-up p-4 mb-4 shadow-sm rounded border">
             <h4><i class="bi bi-info-circle me-2"></i>Thông tin trận đấu</h4>
             <ul class="list-unstyled mb-0 fs-6">
                 <li><strong>Tiêu đề:</strong> <span th:text="${match.matchTitle}">Thunder FC vs Storm United</span></li>
@@ -515,22 +531,22 @@
         </div>
 
         <!-- Trọng tài trận đấu -->
-        <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white">
+        <div class="section slide-up p-4 mb-4 shadow-sm rounded border">
             <h4><i class="bi bi-person-badge me-2"></i>Trọng tài trận đấu</h4>
-            <div th:if="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}" 
-                 class="fs-6 mb-0">
-                <pre th:text="${match.matchReferenceInformation}" 
-                     style="white-space: pre-line; font-family: inherit; font-size: inherit; margin: 0; background: none; border: none; padding: 0;"></pre>
+            <div th:if="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}"
+                class="fs-6 mb-0">
+                <pre th:text="${match.matchReferenceInformation}"
+                    style="white-space: pre-line; font-family: inherit; font-size: inherit; margin: 0; background: none; border: none; padding: 0;"></pre>
             </div>
-            <div th:unless="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}" 
-                 class="text-muted fst-italic fs-6">
+            <div th:unless="${match.matchReferenceInformation != null and !#strings.isEmpty(match.matchReferenceInformation)}"
+                class="text-muted fst-italic fs-6">
                 <i class="bi bi-exclamation-circle me-2"></i>Chưa có thông tin trọng tài
             </div>
         </div>
 
 
         <!-- Cầu thủ xuất sắc nhất trận -->
-        <div class="section highlight-box slide-up p-4 mb-4 shadow-sm rounded border bg-white">
+        <div class="section highlight-box slide-up p-4 mb-4 shadow-sm rounded border">
             <h4 class="fw-bold text-warning mb-4 text-center">
                 <i class="bi bi-trophy-fill me-2"></i>
                 Cầu thủ xuất sắc nhất trận
@@ -576,7 +592,7 @@
         </div>
 
         <!-- Bình luận trận đấu trực tiếp -->
-        <div class="section slide-up p-4 mb-4 shadow-sm rounded border bg-white" th:if="${match.matchEvents != null}">
+        <div class="section slide-up p-4 mb-4 shadow-sm rounded border" th:if="${match.matchEvents != null}">
             <h4><i class="bi bi-chat-dots me-2"></i>Diễn biến chính trận đấu</h4>
             <div th:each="event : ${match.matchEvents}" class="d-flex align-items-start mb-3">
                 <img class="me-3" th:src="@{'/images/logos/' + ${event.matchEventType.name().toLowerCase()} + '.png'}"
@@ -621,7 +637,7 @@
         </div>
 
         <!-- Timeline -->
-      <div class="timeline-line mt-5" th:if="${match.matchEvents != null}">
+        <div class="timeline-line mt-5" th:if="${match.matchEvents != null}">
             <div th:each="event : ${match.matchEvents}" class="timeline-point"
                 th:style="'left:' + (${event.matchEventMinute} * 100 / 95) + '%'">
                 <img th:src="@{'/images/logos/' + ${event.matchEventType.name().toLowerCase()} + '.png'}" alt="Icon" />
@@ -1033,38 +1049,41 @@
                                 <label for="editMatchTitle" class="form-label">
                                     <i class="bi bi-card-text me-1"></i>Tiêu đề trận đấu
                                 </label>
-                                <input type="text" class="form-control" name="matchTitle" id="editMatchTitle" required />
+                                <input type="text" class="form-control" name="matchTitle" id="editMatchTitle"
+                                    required />
                             </div>
 
                             <div class="mb-3">
                                 <label for="editMatchTime" class="form-label">
                                     <i class="bi bi-clock me-1"></i>Thời gian bắt đầu
                                 </label>
-                                <input type="datetime-local" class="form-control" name="matchStartTime" id="editMatchTime" required />
+                                <input type="datetime-local" class="form-control" name="matchStartTime"
+                                    id="editMatchTime" required />
                             </div>
 
                             <div class="mb-3">
                                 <label for="editMatchDescription" class="form-label">
                                     <i class="bi bi-text-paragraph me-1"></i>Mô tả trận đấu
                                 </label>
-                                <textarea class="form-control" name="matchDescription" id="editMatchDescription" rows="3" required></textarea>
+                                <textarea class="form-control" name="matchDescription" id="editMatchDescription"
+                                    rows="3" required></textarea>
                             </div>
 
                             <div class="mb-3">
                                 <label for="editMatchLink" class="form-label">
                                     <i class="bi bi-link-45deg me-1"></i>Link livestream
                                 </label>
-                                <input type="url" class="form-control" name="matchLinkLivestream" id="editMatchLink" 
-                                       placeholder="https://example.com/livestream" />
+                                <input type="url" class="form-control" name="matchLinkLivestream" id="editMatchLink"
+                                    placeholder="https://example.com/livestream" />
                             </div>
 
                             <div class="mb-3">
                                 <label for="editMatchReferenceInformation" class="form-label">
                                     <i class="bi bi-info-circle me-1"></i>Thông tin trọng tài
                                 </label>
-                                <textarea class="form-control" name="matchReferenceInformation" 
-                                          id="editMatchReferenceInformation" rows="5" 
-                                          placeholder="Trọng tài chính: ...&#10;Trợ lý trọng tài 1: ..."></textarea>
+                                <textarea class="form-control" name="matchReferenceInformation"
+                                    id="editMatchReferenceInformation" rows="5"
+                                    placeholder="Trọng tài chính: ...&#10;Trợ lý trọng tài 1: ..."></textarea>
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -1140,7 +1159,7 @@
         </div>
 
         <!-- Bình luận bài viết -->
-        <div class="section slide-up p-4 mb-5 shadow-sm rounded border bg-white container" th:if="${isFixture}">
+        <div class="section slide-up p-4 mb-5 shadow-sm rounded border container" th:if="${isFixture}">
             <h4><i class="bi bi-chat-left-dots me-2"></i>Bình luận trận đấu</h4>
 
             <!-- Nếu người dùng đã đăng nhập thì cho phép bình luận -->
@@ -1245,14 +1264,14 @@
             const matchDescription = button.getAttribute('data-description');
             const matchLink = button.getAttribute('data-link');
             const referenceInfo = button.getAttribute('data-referenceinfor');
-            
+
             // Điền dữ liệu vào form
             document.getElementById('editMatchId').value = matchId;
             document.getElementById('editMatchTitle').value = matchTitle;
             document.getElementById('editMatchDescription').value = matchDescription || 'Không có mô tả';
             document.getElementById('editMatchLink').value = matchLink || '';
             document.getElementById('editMatchReferenceInformation').value = referenceInfo || '';
-            
+
             // Xử lý format thời gian cho datetime-local input
             if (matchStart) {
                 // Chuyển từ ISO string sang format datetime-local (YYYY-MM-DDTHH:mm)
@@ -1262,11 +1281,11 @@
                 const day = String(date.getDate()).padStart(2, '0');
                 const hours = String(date.getHours()).padStart(2, '0');
                 const minutes = String(date.getMinutes()).padStart(2, '0');
-                
+
                 const formattedDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
                 document.getElementById('editMatchTime').value = formattedDateTime;
             }
-            
+
             // Mở modal
             const modal = new bootstrap.Modal(document.getElementById('editMatchModal'));
             modal.show();

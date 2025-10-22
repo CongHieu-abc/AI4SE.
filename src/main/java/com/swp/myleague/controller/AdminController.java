@@ -66,6 +66,7 @@ import lombok.Setter;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -115,6 +116,7 @@ public class AdminController {
             @RequestParam(name = "success", required = false) String success) {
         model.addAttribute("users", userService.getUser());
         model.addAttribute("products", productService.getAll());
+        model.addAttribute("clubs", clubService.getAll());
         
         model.addAttribute("matchFixture", matchService.getAll().stream()
                 .filter(m -> m.getMatchStartTime().compareTo(LocalDateTime.now()) > 0).toList());
@@ -534,6 +536,13 @@ public class AdminController {
         productService.save(product);
         return "redirect:/admin";
     }
+
+    @GetMapping("/active/club/{clubId}")
+    public String toggleActiveClub(@PathVariable(name = "clubId") String clubId) {
+        clubService.updateActiveClub(clubId);
+        return "redirect:/admin";
+    }
+    
     
     
 

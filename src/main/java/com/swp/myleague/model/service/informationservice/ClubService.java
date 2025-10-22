@@ -44,5 +44,11 @@ public class ClubService implements IService<Club> {
     public ClubStatOverview getClubStatOverview(String clubId, String season) {
         return clubRepo.getClubStatOverview(UUID.fromString(clubId), Integer.parseInt(season));
     }
+
+    public void updateActiveClub(String clubId) {
+        Club club = clubRepo.findById(UUID.fromString(clubId)).orElseThrow();
+        club.setIsActive(!club.getIsActive());
+        clubRepo.save(club);
+    }
     
 }

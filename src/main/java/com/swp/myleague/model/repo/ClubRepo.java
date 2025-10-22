@@ -27,6 +27,7 @@ public interface ClubRepo extends JpaRepository<Club, UUID> {
             LEFT JOIN match_player_stat mps ON p.player_id = mps.player_id AND mps.match_id = m.match_id
             WHERE c.club_id = :clubId
               AND EXTRACT(YEAR FROM m.match_start_time) = :season
+              AND is_active = true
             GROUP BY c.club_id
                     """, nativeQuery = true)
     ClubStatOverview getClubStatOverview(@Param("clubId") UUID clubId, @Param("season") Integer season);

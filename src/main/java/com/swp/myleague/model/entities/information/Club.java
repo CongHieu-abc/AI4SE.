@@ -38,6 +38,7 @@ public class Club {
     private String clubHomeKit;
     private String clubAwayKit;
     private String clubThirdKit;
+    private Boolean isActive;
 
     private String clubStadium;
     private Integer clubStadiumCapacity;

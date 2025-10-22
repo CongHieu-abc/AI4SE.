@@ -57,6 +57,7 @@ public interface MatchClubStatRepo extends JpaRepository<MatchClubStat, UUID> {
             JOIN club c ON c.club_id = mcs.club_id
             JOIN match_club_stat opp ON opp.match_id = mcs.match_id AND opp.club_id != mcs.club_id
             WHERE YEAR(m.match_start_time) = :season
+              AND c.is_active = true
             GROUP BY c.club_id, c.club_name, c.club_logo_path
             ORDER BY points DESC, goalDifference DESC, goalsFor DESC;
 
